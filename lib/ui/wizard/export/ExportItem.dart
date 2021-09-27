@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
-import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
-import 'package:tournament_cards_website/domain/model/TournamentType.dart';
 
-class SingleDoubleItem extends StatelessWidget {
+class ExportItem extends StatelessWidget {
   final String buttonText;
-  final TournamentType type;
-  final PDFGeneration pdfModel;
+  final bool available;
 
-  SingleDoubleItem({required this.buttonText,required this.type, required this.pdfModel });
+  ExportItem({required this.buttonText,required this.available});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +16,7 @@ class SingleDoubleItem extends StatelessWidget {
       child: InkWell(
         splashColor: AppConstants.mainColor,
         onTap: () {
-          if(type == TournamentType.SINGLE){
+          if(!available){
             Fluttertoast.showToast(
               msg: AppLocalizations.of(context).comingSoon,
               toastLength: Toast.LENGTH_LONG,
@@ -35,13 +32,13 @@ class SingleDoubleItem extends StatelessWidget {
         },
         child: Container(
           child: Container(
-            height: 100.0,
-            width: 100.0,
+            height: 150.0,
+            width: 150.0,
             child: Center(
               child: Text(buttonText),
             ),
             decoration: BoxDecoration(
-              border: Border.all(width: 2.0, color: pdfModel.type == type ? AppConstants.mainColor : AppConstants.greyColor),
+              border: Border.all(width: 2.0, color: available ? AppConstants.mainColor : AppConstants.greyColor),
               borderRadius: BorderRadius.all(Radius.circular(5.0)),
             ),
           ),

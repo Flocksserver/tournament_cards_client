@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
-import 'package:tournament_cards_website/ui/wizard/SingleDoubleItem.dart';
+import 'package:tournament_cards_website/ui/wizard/singledouble/SingleDoubleItem.dart';
 
 class SingleDoubleStep {
   Step build(BuildContext context, int stepNumber, int currentStep, PDFGeneration pdfGeneration) {
