@@ -246,31 +246,31 @@ async function init(input) {
     imports.wbg.__wbindgen_object_drop_ref = function(arg0) {
         takeObject(arg0);
     };
-    imports.wbg.__wbg_getDate_5db25575eb295da9 = function(arg0) {
+    imports.wbg.__wbg_getDate_35c306d69049ea19 = function(arg0) {
         var ret = getObject(arg0).getDate();
         return ret;
     };
-    imports.wbg.__wbg_getFullYear_2d29f4bdd53df193 = function(arg0) {
+    imports.wbg.__wbg_getFullYear_9dfcabb824c41c05 = function(arg0) {
         var ret = getObject(arg0).getFullYear();
         return ret;
     };
-    imports.wbg.__wbg_getHours_535b93f4e08fb2cd = function(arg0) {
+    imports.wbg.__wbg_getHours_e35735d153867e70 = function(arg0) {
         var ret = getObject(arg0).getHours();
         return ret;
     };
-    imports.wbg.__wbg_getMinutes_3e6f317a384509e2 = function(arg0) {
+    imports.wbg.__wbg_getMinutes_200bfb3f3e42d17d = function(arg0) {
         var ret = getObject(arg0).getMinutes();
         return ret;
     };
-    imports.wbg.__wbg_getMonth_fcc707c0090aa42c = function(arg0) {
+    imports.wbg.__wbg_getMonth_5d31028351d15e69 = function(arg0) {
         var ret = getObject(arg0).getMonth();
         return ret;
     };
-    imports.wbg.__wbg_getSeconds_560927ea60ab6b9d = function(arg0) {
+    imports.wbg.__wbg_getSeconds_119d6bef336d1418 = function(arg0) {
         var ret = getObject(arg0).getSeconds();
         return ret;
     };
-    imports.wbg.__wbg_new0_d38255ac176a2e53 = function() {
+    imports.wbg.__wbg_new0_fd3a3a290b25cdac = function() {
         var ret = new Date();
         return addHeapObject(ret);
     };
