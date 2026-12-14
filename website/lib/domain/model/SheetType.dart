@@ -1,0 +1,1 @@
+enum SheetType { ROUTE_CARD, REFEREE_SHEET }

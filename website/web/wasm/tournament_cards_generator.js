@@ -1,9 +1,16 @@
 /* @ts-self-types="./tournament_cards_generator.d.ts" */
 
 /**
- * Creates the route cards of a social double tournament as PDF.
+ * Creates the sheets of a social tournament as PDF.
+ *
+ * - `tournament_type`: 0 double, 1 single
+ * - `sheet_type`: 0 route cards, 1 referee sheets
+ * - `draw_option` (only doubles): 0 all in action, 1 force double only, 2 valid compositions only
+ * - `distribute_option`: 0 fill up, 1 evenly
  *
  * Errors (for example zero tables) are thrown as JavaScript exceptions.
+ * @param {number} tournament_type
+ * @param {number} sheet_type
  * @param {number} number_of_players
  * @param {number} number_of_rounds
  * @param {number} draw_option
@@ -12,21 +19,23 @@
  * @param {string} language_code
  * @returns {Uint8Array}
  */
-export function create_run_sheet_for_double(number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code) {
-    const val2 = +number_of_players;
-    const val3 = +number_of_rounds;
-    const val4 = +draw_option;
-    const val5 = +number_of_tables;
-    const val6 = +distribute_option;
+export function create_pdf(tournament_type, sheet_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code) {
+    const val2 = +tournament_type;
+    const val3 = +sheet_type;
+    const val4 = +number_of_players;
+    const val5 = +number_of_rounds;
+    const val6 = +draw_option;
+    const val7 = +number_of_tables;
+    const val8 = +distribute_option;
     const ptr0 = passStringToWasm0(language_code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.create_run_sheet_for_double(val2, val3, val4, val5, val6, ptr0, len0);
+    const ret = wasm.create_pdf(val2, val3, val4, val5, val6, val7, val8, ptr0, len0);
     if (ret[3]) {
         throw takeFromExternrefTable0(ret[2]);
     }
-    var v7 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    var v9 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
     wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-    return v7;
+    return v9;
 }
 function __wbg_get_imports() {
     const import0 = {
