@@ -25,7 +25,7 @@ class HeroSectionWidget extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.fromLTRB(_deviceSize.width > _deviceSize.height ? _deviceSize.width * 0.05 : 0.0, 0.0, 0.0, 0.0),
                 ),
-                InfoBoxWidget(_deviceSize, _maxWidthTextBox),
+                InfoBoxWidget(_maxWidthTextBox),
                 TournamentImageWidget(_maxWidthImage, false),
                 Padding(
                   padding: EdgeInsets.fromLTRB(0.0, 0.0, _deviceSize.width > _deviceSize.height ? _deviceSize.width * 0.05 : 0.0, 0.0),
@@ -36,7 +36,7 @@ class HeroSectionWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TournamentImageWidget(_maxWidthImage, true),
-                InfoBoxWidget(_deviceSize, _maxWidthTextBox),
+                InfoBoxWidget(_maxWidthTextBox),
               ],
             ),
     );

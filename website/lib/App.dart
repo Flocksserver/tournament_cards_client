@@ -1,6 +1,3 @@
-import 'dart:html';
-import 'dart:js';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -46,6 +43,9 @@ class _AppState extends State<App> {
       ],
       title: 'TT(C) Match Generator',
       theme: ThemeData(
+        // Material 3 is the default since Flutter 3.16 and ignores primarySwatch,
+        // keep Material 2 so the green theme stays as it was.
+        useMaterial3: false,
         primarySwatch: AppConstants.mainColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
         textTheme: GoogleFonts.robotoTextTheme(Theme.of(context).textTheme)

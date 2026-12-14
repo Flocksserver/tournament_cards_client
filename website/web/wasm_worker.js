@@ -13,9 +13,14 @@ self.addEventListener('message', async function(e) {
       self.postMessage({"command":"init_ready"});
       break;
     case 'generateDouble':
+      try {
         var bytes = create_run_sheet_for_double(data.data.numberOfPlayers, data.data.numberOfRounds, data.data.drawOption, data.data.numberOfTables, data.data.distributeOption, data.data.languageCode);
         self.postMessage({"command":"pdf_ready", "data": bytes});
-       break;
+      } catch (error) {
+        // errors of the generator, e.g. no tables, are thrown as exceptions
+        self.postMessage({"command":"pdf_error", "data": String(error)});
+      }
+      break;
     case 'stop':
       self.close();
       break;

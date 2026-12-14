@@ -1,14 +1,11 @@
 import 'dart:async';
 import 'dart:js';
 
-import 'package:tournament_cards_website/data/worker/interface.dart';
 import 'package:tournament_cards_website/domain/model/AppError.dart';
 import 'package:tournament_cards_website/domain/model/WasmServiceResponse.dart';
 import 'package:tournament_cards_website/domain/repository/WasmRepository.dart';
 
 class WasmService implements WasmRepository {
-  final worker = BackgroundWorker();
-
   Completer<bool> wasmInitCompleter = Completer();
   Completer<WasmServiceResponse> wasmPDFCompleter = Completer();
 
@@ -30,6 +27,14 @@ class WasmService implements WasmRepository {
         timeout!.cancel();
       }
       wasmPDFCompleter.complete(WasmServiceResponse(success: true, response: parameter));
+      killWasm();
+    };
+    context['pdf_error'] = (message) {
+      if(timeout != null && timeout!.isActive){
+        timeout!.cancel();
+      }
+      print('PDF generation failed: $message');
+      wasmPDFCompleter.complete(WasmServiceResponse(success: false, error: AppError.WASM_ERROR));
       killWasm();
     };
     context.callMethod('createWorker', []);
