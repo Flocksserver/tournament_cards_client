@@ -8,8 +8,3 @@ run-website:
 build-website:
 	make build-wasm
 	cd website && flutter build web
-
-push-website:
-	make build-wasm
-	make build-website
-	cd website && aws s3 sync build/web/ s3://ttc-match-generator --acl public-read --profile flocksserver
