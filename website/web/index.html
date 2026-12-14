@@ -49,6 +49,9 @@ function webSaveAs(blob, name) {
           case 'pdf_ready':
              pdf_ready(e.data.data);
              break;
+          case 'pdf_error':
+             pdf_error(e.data.data);
+             break;
           default:
         };
       }
