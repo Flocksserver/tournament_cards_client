@@ -317,14 +317,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.4"
-  version:
-    dependency: "direct main"
-    description:
-      name: version
-      sha256: "3d4140128e6ea10d83da32fef2fa4003fccbf6852217bb854845802f04191f94"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.0.2"
   web:
     dependency: transitive
     description:
@@ -333,14 +325,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
-  web_browser_detect:
-    dependency: "direct main"
-    description:
-      name: web_browser_detect
-      sha256: ff4f09af81211b8e00056e44876b6e4b49edba5222c84e6c65b4b1125038df81
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.2.0"
   xdg_directories:
     dependency: transitive
     description:

@@ -19,8 +19,6 @@ import 'package:tournament_cards_website/ui/wizard/rounds/RoundsStep.dart';
 import 'package:tournament_cards_website/ui/wizard/singledouble/SingleDoubleStep.dart';
 import 'package:tournament_cards_website/ui/wizard/tables/TablesStep.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:version/version.dart';
-import 'package:web_browser_detect/web_browser_detect.dart';
 
 import 'Spinner.dart';
 
@@ -35,7 +33,6 @@ class _HomePageState extends State<HomePage> {
   late GeneratorBLoC _generatorBLoC;
   late WizardBLoC _wizardBLoC;
   late Size _deviceSize;
-  final browser = Browser();
 
   PDFGeneration pdfGeneration = PDFGeneration(
     type: TournamentType.DOUBLE,
@@ -106,36 +103,6 @@ class _HomePageState extends State<HomePage> {
       body: Container(
         child: Column(
           children: [
-            // Safari < 15 does not support module js web workers :(
-            (browser.browser == 'Safari' && Version.parse(browser.version) < Version(15, 0, 0))
-                ? ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 800),
-                    child: Container(
-                        padding: EdgeInsets.only(top: 16.0),
-                        child: Card(
-                            child: Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: Row(
-                            children: [
-                              CircleAvatar(
-                                backgroundColor: Color.fromARGB(100, 255, 0, 0),
-                                child: Icon(Icons.error, color: Colors.black),
-                              ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Flexible(
-                                child: Text(
-                                  browser.browser == 'Safari'
-                                      ? AppLocalizations.of(context).errorSafari + " ${browser.version} " + AppLocalizations.of(context).errorSafari2
-                                      : AppLocalizations.of(context).errorFirefox + " " + AppLocalizations.of(context).errorFirefox2,
-                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                                ),
-                              )
-                            ],
-                          ),
-                        ))))
-                : Container(),
             Expanded(
                 child: SingleChildScrollView(
               child: Column(
