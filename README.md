@@ -9,7 +9,7 @@ Single page application with a generator that helps you create awesome tournamen
 
 This project is in an early alpha. Feel free to contribute or provide feedback by creating an issue.
 
-You can find this website [here](http://ttc-match-generator.flocksserver.de/).
+You can find this website [here](https://ttc-match-generator.flocksserver.de/).
 
 ## Features
 
@@ -42,7 +42,9 @@ All important commands can be found in the [Makefile](Makefile)
 ### Deployment
 
 Every push to `master` builds the website and deploys it to GitHub Pages
-([workflow](.github/workflows/pages.yml)). Pull requests only build it.
+([workflow](.github/workflows/pages.yml)), there is nothing to deploy by hand.
+Pull requests only build it. The custom domain `ttc-match-generator.flocksserver.de` is a
+CNAME to `flocksserver.github.io` and is set in the repository settings under Pages.
 
 ### Prerequisite
 
