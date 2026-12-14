@@ -10,10 +10,30 @@ Single page application with a generator that helps you create awesome tournamen
 This project is in an early alpha. Feel free to contribute or provide feedback by creating an issue.
 
 You can find this website [here](http://ttc-match-generator.flocksserver.de/).
+
+## Features
+
+In five steps you get a PDF for your tournament:
+
+1. **Tournament type:** single or double
+2. **Players:** for doubles with a number of players that is not divisible by 4 you choose
+   between a single match / double with 3 players in every round or byes
+3. **Rounds**
+4. **Tables:** if a round needs more matches than tables, it is played in several passes.
+   You choose between filling up the tables (e.g. 4 + 1) or splitting evenly (3 + 2)
+5. **Sheets:**
+   * route cards: one card per player with a playing card as identity, every round shows
+     table, partner and opponents
+   * referee sheets: one sheet per match with fields for five sets, six on an A4 page
+
+All PDFs are available in German and English. Everything is calculated in the browser.
+
 ### Website
 ![Website](website-screenshot.png)
-### PDF
-![PDF](tournament-screenshot.png)
+### Route cards
+![Route cards](tournament-screenshot.png)
+### Referee sheets
+<img src="referee-sheet-screenshot.png" alt="Referee sheets" width="450">
 
 ## Build
 
