@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:tournament_cards_website/App.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
@@ -196,7 +195,17 @@ class _HomePageState extends State<HomePage> {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: 'Made with ♥️ by ',
+                          text: 'Made with ',
+                          style: TextStyle(color: Colors.black),
+                        ),
+                        // an icon instead of the ♥️ emoji, newer Flutter versions draw the
+                        // emoji in the text color
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Icon(Icons.favorite, color: Colors.red, size: 16),
+                        ),
+                        TextSpan(
+                          text: ' by ',
                           style: TextStyle(color: Colors.black),
                         ),
                         TextSpan(
@@ -204,7 +213,7 @@ class _HomePageState extends State<HomePage> {
                           style: TextStyle(color: AppConstants.mainColor),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
-                              launch(AppConstants.mailtoURI.toString());
+                              launchUrl(AppConstants.mailtoURI);
                             },
                         ),
                       ],

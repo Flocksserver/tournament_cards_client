@@ -13,13 +13,13 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  font_awesome_flutter: ^9.1.0
+  font_awesome_flutter: ^10.9.1
   url_launcher: ^6.1.12
-  rxdart: ^0.27.2
-  fluttertoast: ^8.0.8
-  google_fonts: ^5.1.0
+  rxdart: ^0.28.0
+  fluttertoast: ^9.0.0
+  google_fonts: ^6.3.2
   web_browser_detect: ^2.0.2
-  version: ^2.0.0
+  version: ^3.0.2
 
 flutter:
   uses-material-design: true
