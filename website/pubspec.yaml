@@ -18,8 +18,6 @@ dependencies:
   rxdart: ^0.28.0
   fluttertoast: ^9.0.0
   google_fonts: ^6.3.2
-  web_browser_detect: ^2.0.2
-  version: ^3.0.2
 
 flutter:
   uses-material-design: true
