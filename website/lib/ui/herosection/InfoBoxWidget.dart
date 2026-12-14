@@ -1,15 +1,13 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class InfoBoxWidget extends StatelessWidget {
-  final Size _deviceSize;
   final double _maxWidth;
 
-  InfoBoxWidget(this._deviceSize, this._maxWidth);
+  InfoBoxWidget(this._maxWidth);
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +47,7 @@ class InfoBoxWidget extends StatelessWidget {
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w300, color: AppConstants.mainColor, height: 1.8),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            launch(AppConstants.mailtoURI.toString());
+                            launchUrl(AppConstants.mailtoURI);
                           },
                       ),
                       TextSpan(

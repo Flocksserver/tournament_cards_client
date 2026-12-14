@@ -49,7 +49,7 @@ class WizardStepper extends StatelessWidget {
                   child: currentStep == 0 ? Container() : TextButton(
                     onPressed: () => wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.BACK, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
                     style: TextButton.styleFrom(
-                      primary: cancelColor,
+                      foregroundColor: cancelColor,
                       padding: buttonPadding,
                       shape: buttonShape,
                     ),
@@ -62,14 +62,14 @@ class WizardStepper extends StatelessWidget {
                   generatorBLoC.generatePDFSink.add(pdfModel)
                       : wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.NEXT, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
                   style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                      return states.contains(MaterialState.disabled) ? null : colorScheme.onPrimary;
+                    foregroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+                      return states.contains(WidgetState.disabled) ? null : colorScheme.onPrimary;
                     }),
-                    backgroundColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                      return states.contains(MaterialState.disabled) ? null : colorScheme.primary;
+                    backgroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+                      return states.contains(WidgetState.disabled) ? null : colorScheme.primary;
                     }),
-                    padding: MaterialStateProperty.all<EdgeInsetsGeometry>(buttonPadding),
-                    shape: MaterialStateProperty.all<OutlinedBorder>(buttonShape),
+                    padding: WidgetStateProperty.all<EdgeInsetsGeometry>(buttonPadding),
+                    shape: WidgetStateProperty.all<OutlinedBorder>(buttonShape),
                   ),
                   child: currentStep == steps.length - 1 ? Text(AppLocalizations.of(context).buttonGen) : Text(AppLocalizations.of(context).buttonNext),
                 ),
@@ -105,14 +105,14 @@ class WizardStepper extends StatelessWidget {
                   generatorBLoC.generatePDFSink.add(pdfModel)
                       : wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.NEXT, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
                   style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                      return states.contains(MaterialState.disabled) ? null : colorScheme.onPrimary;
+                    foregroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+                      return states.contains(WidgetState.disabled) ? null : colorScheme.onPrimary;
                     }),
-                    backgroundColor: MaterialStateProperty.resolveWith<Color?>((Set<MaterialState> states) {
-                      return states.contains(MaterialState.disabled) ? null : colorScheme.primary;
+                    backgroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+                      return states.contains(WidgetState.disabled) ? null : colorScheme.primary;
                     }),
-                    padding: MaterialStateProperty.all<EdgeInsetsGeometry>(buttonPadding),
-                    shape: MaterialStateProperty.all<OutlinedBorder>(buttonShape),
+                    padding: WidgetStateProperty.all<EdgeInsetsGeometry>(buttonPadding),
+                    shape: WidgetStateProperty.all<OutlinedBorder>(buttonShape),
                   ),
                   child: currentStep == steps.length - 1 ? Text(AppLocalizations.of(context).buttonGen) : Text(AppLocalizations.of(context).buttonNext),
                 ),
