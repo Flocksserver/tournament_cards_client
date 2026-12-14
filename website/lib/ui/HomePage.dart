@@ -8,6 +8,7 @@ import 'package:tournament_cards_website/domain/logic/GeneratorBLoC.dart';
 import 'package:tournament_cards_website/domain/logic/WizardBLoC.dart';
 import 'package:tournament_cards_website/domain/model/AppError.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
+import 'package:tournament_cards_website/domain/model/SheetType.dart';
 import 'package:tournament_cards_website/domain/model/StepNavigationResponse.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
 import 'package:tournament_cards_website/ui/WebsiteAppBar.dart';
@@ -36,6 +37,7 @@ class _HomePageState extends State<HomePage> {
 
   PDFGeneration pdfGeneration = PDFGeneration(
     type: TournamentType.DOUBLE,
+    sheetType: SheetType.ROUTE_CARD,
     numberOfPlayers: 40,
     numberOfRounds: 12,
     drawOption: 0,
@@ -140,7 +142,7 @@ class _HomePageState extends State<HomePage> {
                               PlayersStep().build(context, 1, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfPlayersController),
                               RoundsStep().build(context, 2, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfRoundsController),
                               TablesStep().build(context, 3, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfTablesController),
-                              ExportStep().build(context, 4, snapshot.hasData ? snapshot.data!.currentStep : 0),
+                              ExportStep().build(context, 4, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration),
                             ],
                             wizardBLoC: _wizardBLoC,
                             generatorBLoC: _generatorBLoC,

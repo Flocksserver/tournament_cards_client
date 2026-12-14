@@ -6,7 +6,6 @@ import 'package:tournament_cards_website/Injector.dart';
 import 'package:tournament_cards_website/domain/model/AppError.dart';
 import 'package:tournament_cards_website/domain/model/DownloadServiceResponse.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
-import 'package:tournament_cards_website/domain/model/TournamentType.dart';
 import 'package:tournament_cards_website/domain/model/WasmServiceResponse.dart';
 
 class GeneratorBLoC{
@@ -35,22 +34,7 @@ class GeneratorBLoC{
 
   void _onGeneratePDF(PDFGeneration request) async{
     _loadingSubject.add(true);
-    WasmServiceResponse response;
-    switch (request.type){
-      case TournamentType.DOUBLE:
-        response = await Injector().wasmService.getDoubleCardsPDF(
-            request.numberOfPlayers,
-            request.numberOfRounds,
-            request.drawOption,
-            request.numberOfTables,
-            request.distributeOption,
-            request.languageCode
-        );
-        break;
-      case TournamentType.SINGLE:
-        response = WasmServiceResponse(success: true);
-        break;
-    }
+    WasmServiceResponse response = await Injector().wasmService.getPDF(request);
 
       if(response.success){
         _pdfSubject.add(response.response);

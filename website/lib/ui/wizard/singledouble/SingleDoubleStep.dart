@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
-import 'package:tournament_cards_website/ui/wizard/singledouble/SingleDoubleItem.dart';
+import 'package:tournament_cards_website/ui/wizard/SelectableItem.dart';
 
 class SingleDoubleStep {
   Step build(BuildContext context, int stepNumber, int currentStep, PDFGeneration pdfGeneration) {
@@ -19,12 +19,21 @@ class SingleDoubleStep {
                 child: Text(AppLocalizations.of(context).step0Description),
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                SingleDoubleItem(buttonText: AppLocalizations.of(context).single, type: TournamentType.SINGLE, pdfModel: pdfGeneration),
-                SingleDoubleItem(buttonText: AppLocalizations.of(context).double, type: TournamentType.DOUBLE, pdfModel: pdfGeneration),
-              ],
+            StatefulBuilder(
+              builder: (context, setState) => Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final entry in {
+                    TournamentType.SINGLE: AppLocalizations.of(context).single,
+                    TournamentType.DOUBLE: AppLocalizations.of(context).double,
+                  }.entries)
+                    SelectableItem(
+                      buttonText: entry.value,
+                      selected: pdfGeneration.type == entry.key,
+                      onTap: () => setState(() => pdfGeneration.type = entry.key),
+                    ),
+                ],
+              ),
             ),
           ],
         ),
