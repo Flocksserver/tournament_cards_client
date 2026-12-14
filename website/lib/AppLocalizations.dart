@@ -31,13 +31,24 @@ class AppLocalizations {
       'step3_description': 'What is the maximum number of tables you can provide?',
       'number_of_tables': 'Available tables',
       'title_step4': 'Sheet',
-      'step4_description': 'Do you need a route card for each player or referee sheets for each round and match? Choose an option.',
+      'step4_description': 'Do you need a route card for each player or a referee sheet for each match? Choose an option.',
       'route_card': 'Route Card',
+      'draw_option_question': 'With {players} players not everybody fits into a double. What should happen?',
+      'draw_option_all_in': 'Everybody plays',
+      'draw_option_all_in_1': 'Each round one single and one double with 3 players',
+      'draw_option_all_in_2': 'Each round one single',
+      'draw_option_all_in_3': 'Each round one double with 3 players',
+      'draw_option_byes': 'Only full doubles',
+      'draw_option_byes_one': 'Each round 1 player has a bye',
+      'draw_option_byes_more': 'Each round {byes} players have a bye',
+      'distribute_question': '{matches} matches per round but only {tables} tables: every round is played in {subRounds} parts. How should the matches be distributed?',
+      'distribute_fill_up': 'Use all tables',
+      'distribute_evenly': 'Evenly',
+      'matches_per_sub_round': 'Matches per part: {matches}',
       'referee_sheet': 'Referee Sheet',
       'button_next': 'NEXT',
       'button_back': 'BACK',
       'button_gen': 'GENERATE',
-      'coming_soon': 'Coming soon - be curious',
       'error_wasm': 'Error calling PDF generation - please contact Marcel Kaufmann.',
       'error_download': 'Error downloading PDF - please contact Marcel Kaufmann.',
       'error_not': 'If you have no tables - playing a tournament is not possible.',
@@ -64,13 +75,24 @@ class AppLocalizations {
       'step3_description': 'Wie viele Tische kannst du für das Turnier nutzen?',
       'number_of_tables': 'Verfügbare Tische',
       'title_step4': 'Zettel',
-      'step4_description': 'Möchtest du Laufzettel generieren oder für jede Runde und jedes Spiel ein Schiedrichterzettel? Wähle eine Variante.',
+      'step4_description': 'Möchtest du Laufzettel generieren oder für jedes Spiel einen Schiedsrichterzettel? Wähle eine Variante.',
       'route_card': 'Laufzettel',
+      'draw_option_question': 'Mit {players} Spielern gehen nicht alle in Doppeln auf. Was soll passieren?',
+      'draw_option_all_in': 'Alle spielen',
+      'draw_option_all_in_1': 'Jede Runde ein Einzel und ein Doppel mit 3 Spielern',
+      'draw_option_all_in_2': 'Jede Runde ein Einzel',
+      'draw_option_all_in_3': 'Jede Runde ein Doppel mit 3 Spielern',
+      'draw_option_byes': 'Nur volle Doppel',
+      'draw_option_byes_one': 'Jede Runde hat 1 Spieler ein Freilos',
+      'draw_option_byes_more': 'Jede Runde haben {byes} Spieler ein Freilos',
+      'distribute_question': '{matches} Spiele pro Runde, aber nur {tables} Tische: Jede Runde wird in {subRounds} Durchgängen gespielt. Wie sollen die Spiele verteilt werden?',
+      'distribute_fill_up': 'Alle Tische nutzen',
+      'distribute_evenly': 'Gleichmäßig',
+      'matches_per_sub_round': 'Spiele pro Durchgang: {matches}',
       'referee_sheet': 'Schiedsrichterzettel',
       'button_next': 'WEITER',
       'button_back': 'ZURÜCK',
       'button_gen': 'GENERIEREN',
-      'coming_soon': 'Bald verfügbar - sei gespannt',
       'error_wasm': 'Fehler beim Generieren des PDFs - bitte kontaktiere Marcel Kaufmann.',
       'error_download': 'Fehler beim PDF-Download - bitte kontaktiere Marcel Kaufmann.',
       'error_not': 'Wenn du keine Tisch hast, kannst du kein Turnier spielen.',
@@ -114,10 +136,6 @@ class AppLocalizations {
 
   String get buttonGen {
     return _localizedValues[locale.languageCode]!['button_gen']!;
-  }
-
-  String get comingSoon {
-    return _localizedValues[locale.languageCode]!['coming_soon']!;
   }
 
   String get step0Description {
@@ -201,4 +219,29 @@ class AppLocalizations {
     return _localizedValues[locale.languageCode]!['error_not']!;
   }
 
+  String _value(String key) => _localizedValues[locale.languageCode]![key]!;
+
+  String drawOptionQuestion(int players) => _value('draw_option_question').replaceAll('{players}', '$players');
+
+  String get drawOptionAllIn => _value('draw_option_all_in');
+
+  /// What happens with the remaining players if everybody plays.
+  String drawOptionAllInDetail(int remainingPlayers) => _value('draw_option_all_in_$remainingPlayers');
+
+  String get drawOptionByes => _value('draw_option_byes');
+
+  String drawOptionByesDetail(int remainingPlayers) => remainingPlayers == 1
+      ? _value('draw_option_byes_one')
+      : _value('draw_option_byes_more').replaceAll('{byes}', '$remainingPlayers');
+
+  String distributeQuestion(int matches, int tables, int subRounds) => _value('distribute_question')
+      .replaceAll('{matches}', '$matches')
+      .replaceAll('{tables}', '$tables')
+      .replaceAll('{subRounds}', '$subRounds');
+
+  String get distributeFillUp => _value('distribute_fill_up');
+
+  String get distributeEvenly => _value('distribute_evenly');
+
+  String matchesPerSubRound(List<int> matches) => _value('matches_per_sub_round').replaceAll('{matches}', matches.join(' + '));
 }

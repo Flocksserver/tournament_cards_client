@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:js';
 
 import 'package:tournament_cards_website/domain/model/AppError.dart';
+import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
+import 'package:tournament_cards_website/domain/model/SheetType.dart';
+import 'package:tournament_cards_website/domain/model/TournamentType.dart';
 import 'package:tournament_cards_website/domain/model/WasmServiceResponse.dart';
 import 'package:tournament_cards_website/domain/repository/WasmRepository.dart';
 
@@ -45,17 +48,26 @@ class WasmService implements WasmRepository {
   }
 
   @override
-  Future<WasmServiceResponse> getDoubleCardsPDF(int numberOfPlayers, int numberOfRounds, int drawOption, int numberOfTables, int distributeOption, String languageCode) async {
+  Future<WasmServiceResponse> getPDF(PDFGeneration request) async {
     wasmInitCompleter = Completer();
     wasmPDFCompleter = Completer();
-    if(numberOfTables > 0){
+    if(request.numberOfTables > 0){
       try{
         await initWasm();
         timeout = Timer(Duration(seconds: 60), handleTimeout);
         JsObject.fromBrowserObject(context['wasm_worker']).callMethod('postMessage', [
           JsObject.jsify({
-            'command': 'generateDouble',
-            'data': JsObject.jsify({ 'numberOfPlayers': numberOfPlayers , 'numberOfRounds': numberOfRounds, 'drawOption': drawOption, 'numberOfTables': numberOfTables, 'distributeOption': distributeOption,  'languageCode': languageCode }),
+            'command': 'generate',
+            'data': JsObject.jsify({
+              'tournamentType': request.type == TournamentType.SINGLE ? 1 : 0,
+              'sheetType': request.sheetType == SheetType.REFEREE_SHEET ? 1 : 0,
+              'numberOfPlayers': request.numberOfPlayers,
+              'numberOfRounds': request.numberOfRounds,
+              'drawOption': request.drawOption,
+              'numberOfTables': request.numberOfTables,
+              'distributeOption': request.distributeOption,
+              'languageCode': request.languageCode,
+            }),
           })
         ]);
       }catch (e){
