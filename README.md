@@ -19,6 +19,11 @@ You can find this website [here](http://ttc-match-generator.flocksserver.de/).
 
 All important commands can be found in the [Makefile](Makefile)
 
+### Deployment
+
+Every push to `master` builds the website and deploys it to GitHub Pages
+([workflow](.github/workflows/pages.yml)). Pull requests only build it.
+
 ### Prerequisite
 
 You need the following dependencies installed:
