@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
+import 'package:tournament_cards_website/ui/wizard/OptionGroup.dart';
 
 class TablesStep {
   Step build(BuildContext context, int stepNumber, int currentStep, PDFGeneration pdfGeneration, TextEditingController numberOfTablesController) {
@@ -27,6 +28,29 @@ class TablesStep {
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 ),
               ),
+            ),
+            // only if a round needs several sub-rounds
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: numberOfTablesController,
+              builder: (context, value, _) {
+                final tables = int.tryParse(value.text) ?? 0;
+                final fillUp = pdfGeneration.matchesPerSubRound(tables, DistributeOptions.fillUp);
+                final evenly = pdfGeneration.matchesPerSubRound(tables, DistributeOptions.evenly);
+                if (fillUp.length < 2) {
+                  return SizedBox.shrink();
+                }
+                final texts = AppLocalizations.of(context);
+                return OptionGroup(
+                  key: ValueKey('distribute_option_$tables'),
+                  question: texts.distributeQuestion(pdfGeneration.matchesPerRound, tables, fillUp.length),
+                  initialValue: pdfGeneration.distributeOption,
+                  onChanged: (v) => pdfGeneration.distributeOption = v,
+                  options: [
+                    OptionEntry(value: DistributeOptions.fillUp, title: texts.distributeFillUp, subtitle: texts.matchesPerSubRound(fillUp)),
+                    OptionEntry(value: DistributeOptions.evenly, title: texts.distributeEvenly, subtitle: texts.matchesPerSubRound(evenly)),
+                  ],
+                );
+              },
             ),
           ],
         ),

@@ -1,32 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
-import 'package:tournament_cards_website/ui/wizard/export/ExportItem.dart';
+import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
+import 'package:tournament_cards_website/domain/model/SheetType.dart';
+import 'package:tournament_cards_website/ui/wizard/SelectableItem.dart';
 
-class ExportStep{
-  Step build(BuildContext context, int stepNumber, int currentStep) {
+class ExportStep {
+  Step build(BuildContext context, int stepNumber, int currentStep, PDFGeneration pdfGeneration) {
     return Step(
       title: Text(AppLocalizations.of(context).titleStep4),
       content: ConstrainedBox(
-    constraints: BoxConstraints(minHeight: 200),
-    child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 32.0),
-            child: Align(
-              alignment: Alignment.center,
-              child: Text(AppLocalizations.of(context).step4Description),
+        constraints: BoxConstraints(minHeight: 200),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 32.0),
+              child: Align(
+                alignment: Alignment.center,
+                child: Text(AppLocalizations.of(context).step4Description),
+              ),
             ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              ExportItem(buttonText: AppLocalizations.of(context).routeCard, available: true),
-              ExportItem(buttonText: AppLocalizations.of(context).refereeSheet, available: false),
-            ],
-          ),
-        ],
-      ),),
+            StatefulBuilder(
+              builder: (context, setState) => Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final entry in {
+                    SheetType.ROUTE_CARD: AppLocalizations.of(context).routeCard,
+                    SheetType.REFEREE_SHEET: AppLocalizations.of(context).refereeSheet,
+                  }.entries)
+                    SelectableItem(
+                      buttonText: entry.value,
+                      selected: pdfGeneration.sheetType == entry.key,
+                      onTap: () => setState(() => pdfGeneration.sheetType = entry.key),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
       isActive: currentStep >= stepNumber,
       state: currentStep == stepNumber ? StepState.editing : (currentStep > stepNumber ? StepState.complete : StepState.disabled),
     );
