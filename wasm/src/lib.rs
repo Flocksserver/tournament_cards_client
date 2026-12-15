@@ -12,6 +12,7 @@ fn tournament(
     draw_option: usize,
     number_of_tables: usize,
     distribute_option: usize,
+    player_names: Vec<String>,
 ) -> Result<SocialTournament, JsError> {
     let draw_option = match draw_option {
         1 => DrawOption::ForceDoubleOnly,
@@ -27,6 +28,7 @@ fn tournament(
         1 => TournamentConfig::Single { number_of_players, number_of_rounds, table_config },
         _ => TournamentConfig::Double { number_of_players, number_of_rounds, draw_option: Some(draw_option), table_config },
     });
+    tournament.set_player_names(player_names);
     tournament.draw()?;
     tournament.distribute()?;
     Ok(tournament)
@@ -62,14 +64,17 @@ fn json_string(value: &str) -> String {
 /// {
 ///   "statistics": {"repeatedEncounters": 0, "unavoidableRepeatedEncounters": 0, "repeatedPartners": 0,
 ///                  "playersWithRepeatedEncounters": 0, "mostRepeatedEncountersOfAPlayer": 0,
-///                  "fewestByes": 0, "mostByes": 0},
+///                  "fewestByes": 0, "mostByes": 0, "matchesInLastSubRound": [4, 6]},
 ///   "rounds": [{"matches": [{"subRound": null, "table": 1, "sideA": ["Kreuz Ass"], "sideB": ["Pik Ass"]}],
 ///               "byes": ["Herz Ass"]}]
 /// }
 /// ```
 ///
-/// Tables, rounds and sub-rounds are counted from 1.
+/// Tables, rounds and sub-rounds are counted from 1. `matchesInLastSubRound` is the fewest and
+/// most matches of a player in the last sub-round, `null` without sub-rounds. Players are named
+/// by `player_names` (in the order of the player ids, already shuffled) or by their playing card.
 #[wasm_bindgen]
+#[allow(clippy::too_many_arguments)]
 pub fn create_plan(
     tournament_type: usize,
     number_of_players: usize,
@@ -78,8 +83,9 @@ pub fn create_plan(
     number_of_tables: usize,
     distribute_option: usize,
     language_code: String,
+    player_names: Vec<String>,
 ) -> Result<String, JsError> {
-    let tournament = tournament(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option)?;
+    let tournament = tournament(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, player_names)?;
     let language = language(&language_code);
     let names: Vec<String> = (0..number_of_players).map(|p| json_string(&tournament.player_name(p, language))).collect();
     let side = |players: &[usize]| players.iter().map(|&p| names[p].as_str()).collect::<Vec<_>>().join(",");
@@ -99,7 +105,7 @@ pub fn create_plan(
         format!(r#"{{"matches":[{}],"byes":[{}]}}"#, matches.join(","), side(byes))
     }).collect();
     Ok(format!(
-        r#"{{"statistics":{{"repeatedEncounters":{},"unavoidableRepeatedEncounters":{},"repeatedPartners":{},"playersWithRepeatedEncounters":{},"mostRepeatedEncountersOfAPlayer":{},"fewestByes":{},"mostByes":{}}},"rounds":[{}]}}"#,
+        r#"{{"statistics":{{"repeatedEncounters":{},"unavoidableRepeatedEncounters":{},"repeatedPartners":{},"playersWithRepeatedEncounters":{},"mostRepeatedEncountersOfAPlayer":{},"fewestByes":{},"mostByes":{},"matchesInLastSubRound":{}}},"rounds":[{}]}}"#,
         s.repeated_encounters,
         s.unavoidable_repeated_encounters,
         s.repeated_partners,
@@ -107,6 +113,7 @@ pub fn create_plan(
         s.most_repeated_encounters_of_a_player,
         s.fewest_byes,
         s.most_byes,
+        s.matches_in_last_sub_round.map_or("null".to_string(), |(fewest, most)| format!("[{},{}]", fewest, most)),
         rounds.join(",")
     ))
 }
@@ -117,6 +124,7 @@ pub fn create_plan(
 /// - `sheet_type`: 0 route cards, 1 referee sheets
 /// - `draw_option` (only doubles): 0 all in action, 1 force double only, 2 valid compositions only
 /// - `distribute_option`: 0 fill up, 1 evenly
+/// - `player_names`: names by player id (already shuffled), empty to use the playing cards
 ///
 /// Errors (for example zero tables) are thrown as JavaScript exceptions.
 #[wasm_bindgen]
@@ -130,8 +138,9 @@ pub fn create_pdf(
     number_of_tables: usize,
     distribute_option: usize,
     language_code: String,
+    player_names: Vec<String>,
 ) -> Result<Vec<u8>, JsError> {
-    let mut tournament = tournament(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option)?;
+    let mut tournament = tournament(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, player_names)?;
     let language = language(&language_code);
     match sheet_type {
         1 => tournament.create_referee_sheets_pdf(language)?,

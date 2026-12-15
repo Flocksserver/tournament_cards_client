@@ -123,7 +123,9 @@ class _HomePageState extends State<HomePage> {
                           if (_numberOfPlayersController.text == '') {
                             _numberOfPlayersController.text = '40';
                           }
-                          pdfGeneration.numberOfPlayers = int.parse(_numberOfPlayersController.text);
+                          pdfGeneration.numberOfPlayers = pdfGeneration.useNames
+                              ? pdfGeneration.playerNames.length
+                              : int.parse(_numberOfPlayersController.text);
 
                           if (_numberOfRoundsController.text == '') {
                             _numberOfRoundsController.text = '12';

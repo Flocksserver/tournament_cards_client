@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:tournament_cards_website/domain/model/SheetType.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
 
@@ -26,6 +28,38 @@ class PDFGeneration {
   int numberOfTables;
   int distributeOption;
   String languageCode;
+
+  /// The players are drawn with a list of names instead of playing cards.
+  bool useNames = false;
+
+  /// The names as entered, one per line.
+  String namesText = '';
+
+  /// The entered names in random order: player i gets `playerNames[i]`. Shuffled like the
+  /// playing cards, otherwise the order of the list would decide who plays with whom.
+  List<String> playerNames = [];
+
+  /// Sets the names and shuffles them.
+  void setNames(String text) {
+    namesText = text;
+    playerNames = parseNames(text);
+    shuffleNames();
+  }
+
+  void shuffleNames() => playerNames.shuffle(Random.secure());
+
+  /// The non-empty lines, trimmed.
+  static List<String> parseNames(String text) =>
+      text.split('\n').map((line) => line.trim()).where((line) => line.isNotEmpty).toList();
+
+  /// Names that appear more than once.
+  List<String> get duplicateNames {
+    final seen = <String>{};
+    return playerNames.where((name) => !seen.add(name)).toSet().toList()..sort();
+  }
+
+  /// The names for the generator, empty to use the playing cards.
+  List<String> get namesForGenerator => useNames ? playerNames : const [];
 
   PDFGeneration(
       {required this.type,

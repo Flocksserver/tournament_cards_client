@@ -7,4 +7,4 @@ run-website:
 
 build-website:
 	make build-wasm
-	cd website && flutter build web
+	cd website && flutter build web --dart-define=BUILD_ID=$$(date +%s)
