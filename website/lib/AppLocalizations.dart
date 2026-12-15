@@ -53,6 +53,22 @@ class AppLocalizations {
       'error_download': 'Error downloading PDF - please contact Marcel Kaufmann.',
       'error_not': 'If you have no tables - playing a tournament is not possible.',
       'error_timeout': 'The generation encountered a timeout. Your parameters are too hard to solve and not suitable to find an adequate solution in reasonable time.',
+      'plan_loading': 'Drawing the schedule ...',
+      'plan_failed': 'The schedule could not be drawn.',
+      'plan_perfect': 'Perfect: nobody meets anybody twice.',
+      'plan_repeated': '{count} repeated encounters.',
+      'plan_repeated_one': '1 repeated encounter.',
+      'plan_unavoidable': 'At least {unavoidable} of them can not be avoided with these numbers.',
+      'plan_repeated_players': '{players} of {all} players are affected, nobody more than {most} times.',
+      'plan_partners_never': 'Nobody plays with the same partner twice.',
+      'plan_partners_repeated': '{count} repeated partnerships.',
+      'plan_byes_equal': 'Every player has {byes} byes.',
+      'plan_byes_range': 'Byes per player: {fewest} to {most}.',
+      'plan_show': 'Show schedule',
+      'plan_round': 'Round {round}',
+      'plan_table': 'Table {table}',
+      'plan_part': 'part {part}',
+      'plan_bye': 'Bye',
   },
     'de': {
       'title': 'TT(C) Match Generator',
@@ -97,6 +113,22 @@ class AppLocalizations {
       'error_download': 'Fehler beim PDF-Download - bitte kontaktiere Marcel Kaufmann.',
       'error_not': 'Wenn du keine Tisch hast, kannst du kein Turnier spielen.',
       'error_timeout': 'Die Generierung dauert zu lange. Deine Eingaben zur Generierung sind zu komplex, um sie in angemessener Zeit lösen.',
+      'plan_loading': 'Der Plan wird ausgelost ...',
+      'plan_failed': 'Der Plan konnte nicht ausgelost werden.',
+      'plan_perfect': 'Perfekt: Niemand trifft jemanden zweimal.',
+      'plan_repeated': '{count} wiederholte Begegnungen.',
+      'plan_repeated_one': '1 wiederholte Begegnung.',
+      'plan_unavoidable': 'Mindestens {unavoidable} davon sind bei diesen Zahlen nicht vermeidbar.',
+      'plan_repeated_players': 'Betroffen sind {players} von {all} Spielern, niemand öfter als {most}-mal.',
+      'plan_partners_never': 'Niemand spielt zweimal mit demselben Partner.',
+      'plan_partners_repeated': '{count} wiederholte Partnerschaften.',
+      'plan_byes_equal': 'Jeder Spieler hat {byes} Pausen.',
+      'plan_byes_range': 'Pausen pro Spieler: {fewest} bis {most}.',
+      'plan_show': 'Plan anzeigen',
+      'plan_round': 'Runde {round}',
+      'plan_table': 'Tisch {table}',
+      'plan_part': 'Teil {part}',
+      'plan_bye': 'Pause',
   },
   };
 
@@ -244,4 +276,37 @@ class AppLocalizations {
   String get distributeEvenly => _value('distribute_evenly');
 
   String matchesPerSubRound(List<int> matches) => _value('matches_per_sub_round').replaceAll('{matches}', matches.join(' + '));
+
+  String get planLoading => _value('plan_loading');
+
+  String get planFailed => _value('plan_failed');
+
+  String get planPerfect => _value('plan_perfect');
+
+  String planRepeated(int count) => _value(count == 1 ? 'plan_repeated_one' : 'plan_repeated').replaceAll('{count}', '$count');
+
+  String planUnavoidable(int unavoidable) => _value('plan_unavoidable').replaceAll('{unavoidable}', '$unavoidable');
+
+  String planRepeatedPlayers(int players, int all, int most) => _value('plan_repeated_players')
+      .replaceAll('{players}', '$players')
+      .replaceAll('{all}', '$all')
+      .replaceAll('{most}', '$most');
+
+  String get planPartnersNever => _value('plan_partners_never');
+
+  String planPartnersRepeated(int count) => _value('plan_partners_repeated').replaceAll('{count}', '$count');
+
+  String planByes(int fewest, int most) => fewest == most
+      ? _value('plan_byes_equal').replaceAll('{byes}', '$most')
+      : _value('plan_byes_range').replaceAll('{fewest}', '$fewest').replaceAll('{most}', '$most');
+
+  String get planShow => _value('plan_show');
+
+  String planRound(int round) => _value('plan_round').replaceAll('{round}', '$round');
+
+  String planTable(int table) => _value('plan_table').replaceAll('{table}', '$table');
+
+  String planPart(int part) => _value('plan_part').replaceAll('{part}', '$part');
+
+  String get planBye => _value('plan_bye');
 }
