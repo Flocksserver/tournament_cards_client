@@ -8,13 +8,13 @@ import 'package:web/web.dart' as web;
 
 class DownloadService implements DownloadRepository {
   @override
-  Future<DownloadServiceResponse> callDownload(Uint8List pdf) async {
+  Future<DownloadServiceResponse> callDownload(Uint8List bytes, {String fileName = 'Tournament.pdf', String mimeType = 'application/pdf'}) async {
     try {
-      final blob = web.Blob([pdf.toJS].toJS, web.BlobPropertyBag(type: 'application/pdf'));
+      final blob = web.Blob([bytes.toJS].toJS, web.BlobPropertyBag(type: mimeType));
       final url = web.URL.createObjectURL(blob);
       final link = web.HTMLAnchorElement()
         ..href = url
-        ..download = 'Tournament.pdf';
+        ..download = fileName;
       web.document.body!.append(link);
       link.click();
       link.remove();
