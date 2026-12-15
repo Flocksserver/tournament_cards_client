@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
 
 /// A tile to choose one of several variants.

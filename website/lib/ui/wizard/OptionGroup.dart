@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
 
 class OptionEntry {
@@ -31,24 +31,26 @@ class _OptionGroupState extends State<OptionGroup> {
       constraints: BoxConstraints(maxWidth: 500),
       child: Padding(
         padding: EdgeInsets.only(top: 24.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.question),
-            ...widget.options.map((o) => RadioListTile<int>(
-                  value: o.value,
-                  groupValue: _value,
-                  activeColor: AppConstants.mainColor,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(o.title),
-                  subtitle: Text(o.subtitle),
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _value = v);
-                    widget.onChanged(v);
-                  },
-                )),
-          ],
+        child: RadioGroup<int>(
+          groupValue: _value,
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() => _value = v);
+            widget.onChanged(v);
+          },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(widget.question),
+              ...widget.options.map((o) => RadioListTile<int>(
+                    value: o.value,
+                    activeColor: AppConstants.mainColor,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(o.title),
+                    subtitle: Text(o.subtitle),
+                  )),
+            ],
+          ),
         ),
       ),
     );

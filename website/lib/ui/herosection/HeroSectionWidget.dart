@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tournament_cards_website/ui/herosection/InfoBoxWidget.dart';
 import 'package:tournament_cards_website/ui/herosection/TournamentImageWidget.dart';
 
