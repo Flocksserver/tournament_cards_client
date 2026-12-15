@@ -9,7 +9,11 @@ import 'package:web/web.dart' as web;
 /// dart2js worker api can not load. It answers every command with a message
 /// `{command: <answer>, data: <result>}`.
 class WasmWorker {
-  final web.Worker _worker = web.Worker('wasm_worker.js'.toJS, web.WorkerOptions(type: 'module'));
+  /// Identifies the build, so that the browser cache does not mix the worker and the wasm module
+  /// of an older build with this app (set by `make build-website`).
+  static const String _build = String.fromEnvironment('BUILD_ID', defaultValue: 'dev');
+
+  final web.Worker _worker = web.Worker('wasm_worker.js?v=$_build'.toJS, web.WorkerOptions(type: 'module'));
   final _answers = StreamController<_Answer>.broadcast();
   bool _terminated = false;
 

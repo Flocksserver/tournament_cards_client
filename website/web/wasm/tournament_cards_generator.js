@@ -7,6 +7,7 @@
  * - `sheet_type`: 0 route cards, 1 referee sheets
  * - `draw_option` (only doubles): 0 all in action, 1 force double only, 2 valid compositions only
  * - `distribute_option`: 0 fill up, 1 evenly
+ * - `player_names`: names by player id (already shuffled), empty to use the playing cards
  *
  * Errors (for example zero tables) are thrown as JavaScript exceptions.
  * @param {number} tournament_type
@@ -17,25 +18,35 @@
  * @param {number} number_of_tables
  * @param {number} distribute_option
  * @param {string} language_code
+ * @param {string[]} player_names
  * @returns {Uint8Array}
  */
-export function create_pdf(tournament_type, sheet_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code) {
-    const val2 = +tournament_type;
-    const val3 = +sheet_type;
-    const val4 = +number_of_players;
-    const val5 = +number_of_rounds;
-    const val6 = +draw_option;
-    const val7 = +number_of_tables;
-    const val8 = +distribute_option;
-    const ptr0 = passStringToWasm0(language_code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.create_pdf(val2, val3, val4, val5, val6, val7, val8, ptr0, len0);
+export function create_pdf(tournament_type, sheet_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code, player_names) {
+    const val3 = +tournament_type;
+    const val4 = +sheet_type;
+    const val5 = +number_of_players;
+    const val6 = +number_of_rounds;
+    const val7 = +draw_option;
+    const val8 = +number_of_tables;
+    const val9 = +distribute_option;
+    let ptr0, len0, ptr1, len1;
+    try {
+        ptr0 = passStringToWasm0(language_code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        len0 = WASM_VECTOR_LEN;
+        ptr1 = passArrayJsValueToWasm0(player_names, wasm.__wbindgen_malloc);
+        len1 = WASM_VECTOR_LEN;
+    } catch (e) {
+        if (ptr1) { wasm.__externref_drop_slice(ptr1, len1); wasm.__wbindgen_free(ptr1, len1 * 4, 4); }
+        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+        throw e;
+    }
+    const ret = wasm.create_pdf(val3, val4, val5, val6, val7, val8, val9, ptr0, len0, ptr1, len1);
     if (ret[3]) {
         throw takeFromExternrefTable0(ret[2]);
     }
-    var v9 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    var v10 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
     wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-    return v9;
+    return v10;
 }
 
 /**
@@ -46,13 +57,15 @@ export function create_pdf(tournament_type, sheet_type, number_of_players, numbe
  * {
  *   "statistics": {"repeatedEncounters": 0, "unavoidableRepeatedEncounters": 0, "repeatedPartners": 0,
  *                  "playersWithRepeatedEncounters": 0, "mostRepeatedEncountersOfAPlayer": 0,
- *                  "fewestByes": 0, "mostByes": 0},
+ *                  "fewestByes": 0, "mostByes": 0, "matchesInLastSubRound": [4, 6]},
  *   "rounds": [{"matches": [{"subRound": null, "table": 1, "sideA": ["Kreuz Ass"], "sideB": ["Pik Ass"]}],
  *               "byes": ["Herz Ass"]}]
  * }
  * ```
  *
- * Tables, rounds and sub-rounds are counted from 1.
+ * Tables, rounds and sub-rounds are counted from 1. `matchesInLastSubRound` is the fewest and
+ * most matches of a player in the last sub-round, `null` without sub-rounds. Players are named
+ * by `player_names` (in the order of the player ids, already shuffled) or by their playing card.
  * @param {number} tournament_type
  * @param {number} number_of_players
  * @param {number} number_of_rounds
@@ -60,32 +73,42 @@ export function create_pdf(tournament_type, sheet_type, number_of_players, numbe
  * @param {number} number_of_tables
  * @param {number} distribute_option
  * @param {string} language_code
+ * @param {string[]} player_names
  * @returns {string}
  */
-export function create_plan(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code) {
-    let deferred9_0;
-    let deferred9_1;
+export function create_plan(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code, player_names) {
+    let deferred10_0;
+    let deferred10_1;
     try {
-        const val2 = +tournament_type;
-        const val3 = +number_of_players;
-        const val4 = +number_of_rounds;
-        const val5 = +draw_option;
-        const val6 = +number_of_tables;
-        const val7 = +distribute_option;
-        const ptr0 = passStringToWasm0(language_code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.create_plan(val2, val3, val4, val5, val6, val7, ptr0, len0);
-        var ptr8 = ret[0];
-        var len8 = ret[1];
+        const val3 = +tournament_type;
+        const val4 = +number_of_players;
+        const val5 = +number_of_rounds;
+        const val6 = +draw_option;
+        const val7 = +number_of_tables;
+        const val8 = +distribute_option;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(language_code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passArrayJsValueToWasm0(player_names, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__externref_drop_slice(ptr1, len1); wasm.__wbindgen_free(ptr1, len1 * 4, 4); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.create_plan(val3, val4, val5, val6, val7, val8, ptr0, len0, ptr1, len1);
+        var ptr9 = ret[0];
+        var len9 = ret[1];
         if (ret[3]) {
-            ptr8 = 0; len8 = 0;
+            ptr9 = 0; len9 = 0;
             throw takeFromExternrefTable0(ret[2]);
         }
-        deferred9_0 = ptr8;
-        deferred9_1 = len8;
-        return getStringFromWasm0(ptr8, len8);
+        deferred10_0 = ptr9;
+        deferred10_1 = len9;
+        return getStringFromWasm0(ptr9, len9);
     } finally {
-        wasm.__wbindgen_free(deferred9_0, deferred9_1, 1);
+        wasm.__wbindgen_free(deferred10_0, deferred10_1, 1);
     }
 }
 function __wbg_get_imports() {
@@ -99,6 +122,14 @@ function __wbg_get_imports() {
             const ret = debugString(arg1);
             const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             const len1 = WASM_VECTOR_LEN;
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
+        },
+        __wbg___wbindgen_string_get_7ce8eee7fd327545: function(arg0, arg1) {
+            const obj = arg1;
+            const ret = typeof(obj) === 'string' ? obj : undefined;
+            var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            var len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         },
@@ -146,6 +177,12 @@ function __wbg_get_imports() {
         __proto__: null,
         "./tournament_cards_generator_bg.js": import0,
     };
+}
+
+function addToExternrefTable0(obj) {
+    const idx = wasm.__externref_table_alloc();
+    wasm.__wbindgen_externrefs.set(idx, obj);
+    return idx;
 }
 
 function debugString(val) {
@@ -230,6 +267,20 @@ function getUint8ArrayMemory0() {
         cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);
     }
     return cachedUint8ArrayMemory0;
+}
+
+function isLikeNone(x) {
+    return x === undefined || x === null;
+}
+
+function passArrayJsValueToWasm0(array, malloc) {
+    const ptr = malloc(array.length * 4, 4) >>> 0;
+    for (let i = 0; i < array.length; i++) {
+        const add = addToExternrefTable0(array[i]);
+        getDataViewMemory0().setUint32(ptr + 4 * i, add, true);
+    }
+    WASM_VECTOR_LEN = array.length;
+    return ptr;
 }
 
 function passStringToWasm0(arg, malloc, realloc) {
