@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppLocalizations {
   AppLocalizations(this.locale);
@@ -77,8 +77,9 @@ class AppLocalizations {
       'names_label': 'Names, one per line',
       'names_count': '{count} players',
       'names_duplicates': 'Some names appear more than once: {names}',
-      'names_shuffle': 'Shuffle again',
-      'names_shuffled': 'The order of the list does not matter: the names are shuffled.',
+      'names_shuffle': 'Draw again',
+      'names_drawn': 'Drawn again: draw no. {draw}. The PDF uses this draw.',
+      'names_shuffled': 'The order of the list does not matter: the names are shuffled. You can draw again in the preview of the last step.',
       'plan_last_sub_round_equal': 'Every player plays {most} times in the last part of a round.',
       'plan_last_sub_round_range': 'Matches in the last part of a round per player: {fewest} to {most}.',
       'plan_csv': 'Download schedule as CSV',
@@ -152,8 +153,9 @@ class AppLocalizations {
       'names_label': 'Namen, einer pro Zeile',
       'names_count': '{count} Spieler',
       'names_duplicates': 'Einige Namen stehen mehrfach in der Liste: {names}',
-      'names_shuffle': 'Neu mischen',
-      'names_shuffled': 'Die Reihenfolge der Liste ist egal: Die Namen werden gemischt.',
+      'names_shuffle': 'Neu auslosen',
+      'names_drawn': 'Neu ausgelost: Auslosung Nr. {draw}. Das PDF nutzt diese Auslosung.',
+      'names_shuffled': 'Die Reihenfolge der Liste ist egal: Die Namen werden gemischt. Neu auslosen kannst du in der Vorschau im letzten Schritt.',
       'plan_last_sub_round_equal': 'Jeder Spieler spielt {most}-mal im letzten Teil einer Runde.',
       'plan_last_sub_round_range': 'Spiele im letzten Teil einer Runde pro Spieler: {fewest} bis {most}.',
       'plan_csv': 'Plan als CSV herunterladen',
@@ -357,6 +359,8 @@ class AppLocalizations {
   String namesDuplicates(List<String> names) => _value('names_duplicates').replaceAll('{names}', names.join(', '));
 
   String get namesShuffle => _value('names_shuffle');
+
+  String namesDrawn(int draw) => _value('names_drawn').replaceAll('{draw}', '$draw');
 
   String get namesShuffled => _value('names_shuffled');
 
