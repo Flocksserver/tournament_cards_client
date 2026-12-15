@@ -3,7 +3,7 @@ https://github.com/deakjahn/flutter_isolate_web <-- does not work
 With rust wasm we need to import js modules instead of js script. Therefore we cannot use
 the standard dart2js worker api
 */
-import init, {create_pdf} from "./wasm/tournament_cards_generator.js";
+import init, {create_pdf, create_plan} from "./wasm/tournament_cards_generator.js";
 
 self.addEventListener('message', async function(e) {
   var data = e.data;
@@ -20,6 +20,15 @@ self.addEventListener('message', async function(e) {
       } catch (error) {
         // errors of the generator, e.g. no tables, are thrown as exceptions
         self.postMessage({"command":"pdf_error", "data": String(error)});
+      }
+      break;
+    case 'plan':
+      try {
+        var p = data.data;
+        var json = create_plan(p.tournamentType, p.numberOfPlayers, p.numberOfRounds, p.drawOption, p.numberOfTables, p.distributeOption, p.languageCode);
+        self.postMessage({"command":"plan_ready", "data": json});
+      } catch (error) {
+        self.postMessage({"command":"plan_error", "data": String(error)});
       }
       break;
     case 'stop':
