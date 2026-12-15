@@ -23,6 +23,7 @@ class WasmService implements WasmRepository {
         'numberOfTables': request.numberOfTables,
         'distributeOption': request.distributeOption,
         'languageCode': request.languageCode,
+        'playerNames': request.namesForGenerator,
       };
 
   @override

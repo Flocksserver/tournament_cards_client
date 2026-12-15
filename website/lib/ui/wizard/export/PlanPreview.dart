@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
@@ -15,7 +18,8 @@ class PlanPreview extends StatefulWidget {
 
   /// A key for the parameters that change the schedule.
   static Key keyFor(PDFGeneration r) => ValueKey(
-      '${r.type}-${r.numberOfPlayers}-${r.numberOfRounds}-${r.drawOption}-${r.numberOfTables}-${r.distributeOption}-${r.languageCode}');
+      '${r.type}-${r.numberOfPlayers}-${r.numberOfRounds}-${r.drawOption}-${r.numberOfTables}-${r.distributeOption}-${r.languageCode}'
+      '-${Object.hashAll(r.namesForGenerator)}');
 
   @override
   _PlanPreviewState createState() => _PlanPreviewState();
@@ -52,10 +56,27 @@ class _PlanPreviewState extends State<PlanPreview> {
           children: [
             _quality(context, plan.statistics),
             _schedule(context, plan),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => _downloadCsv(context, plan),
+                style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor, padding: EdgeInsets.zero),
+                icon: Icon(Icons.table_view),
+                label: Text(texts.planCsv),
+              ),
+            ),
           ],
         );
       },
     );
+  }
+
+  void _downloadCsv(BuildContext context, TournamentPlan plan) {
+    final texts = AppLocalizations.of(context);
+    final csv = plan.toCsv(header: texts.csvHeader, separator: texts.csvSeparator, byeLabel: texts.planBye);
+    // with a byte order mark, so that Excel reads the umlauts
+    final bytes = Uint8List.fromList([0xEF, 0xBB, 0xBF, ...utf8.encode(csv)]);
+    Injector().downloadService.callDownload(bytes, fileName: 'Tournament.csv', mimeType: 'text/csv;charset=utf-8');
   }
 
   Widget _quality(BuildContext context, PlanStatistics s) {
@@ -75,6 +96,10 @@ class _PlanPreviewState extends State<PlanPreview> {
     }
     if (s.mostByes > 0) {
       lines.add(texts.planByes(s.fewestByes, s.mostByes));
+    }
+    final lastSubRound = s.matchesInLastSubRound;
+    if (lastSubRound != null) {
+      lines.add(texts.planLastSubRound(lastSubRound.$1, lastSubRound.$2));
     }
     final good = s.isPerfect || s.repeatedEncounters == s.unavoidableRepeatedEncounters;
     return _box(

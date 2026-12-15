@@ -69,6 +69,21 @@ class AppLocalizations {
       'plan_table': 'Table {table}',
       'plan_part': 'part {part}',
       'plan_bye': 'Bye',
+      'draw_mode_question': 'How are the players drawn?',
+      'draw_mode_cards': 'With playing cards (default)',
+      'draw_mode_cards_detail': 'You shuffle the cards and deal them to the players. Everybody finds their schedule by their card.',
+      'draw_mode_names': 'With a list of names',
+      'draw_mode_names_detail': 'The names are shuffled at random, like the cards, and printed on the sheets.',
+      'names_label': 'Names, one per line',
+      'names_count': '{count} players',
+      'names_duplicates': 'Some names appear more than once: {names}',
+      'names_shuffle': 'Shuffle again',
+      'names_shuffled': 'The order of the list does not matter: the names are shuffled.',
+      'plan_last_sub_round_equal': 'Every player plays {most} times in the last part of a round.',
+      'plan_last_sub_round_range': 'Matches in the last part of a round per player: {fewest} to {most}.',
+      'plan_csv': 'Download schedule as CSV',
+      'csv_header': 'Round,Part,Table,Side A,Side B',
+      'csv_separator': ',',
   },
     'de': {
       'title': 'TT(C) Match Generator',
@@ -129,6 +144,21 @@ class AppLocalizations {
       'plan_table': 'Tisch {table}',
       'plan_part': 'Teil {part}',
       'plan_bye': 'Pause',
+      'draw_mode_question': 'Wie werden die Spieler zugelost?',
+      'draw_mode_cards': 'Mit Spielkarten (Standard)',
+      'draw_mode_cards_detail': 'Ihr mischt die Karten und verteilt sie an die Spieler. Jeder findet seinen Plan über seine Karte.',
+      'draw_mode_names': 'Mit einer Namensliste',
+      'draw_mode_names_detail': 'Die Namen werden wie die Karten zufällig gemischt und stehen auf den Zetteln.',
+      'names_label': 'Namen, einer pro Zeile',
+      'names_count': '{count} Spieler',
+      'names_duplicates': 'Einige Namen stehen mehrfach in der Liste: {names}',
+      'names_shuffle': 'Neu mischen',
+      'names_shuffled': 'Die Reihenfolge der Liste ist egal: Die Namen werden gemischt.',
+      'plan_last_sub_round_equal': 'Jeder Spieler spielt {most}-mal im letzten Teil einer Runde.',
+      'plan_last_sub_round_range': 'Spiele im letzten Teil einer Runde pro Spieler: {fewest} bis {most}.',
+      'plan_csv': 'Plan als CSV herunterladen',
+      'csv_header': 'Runde;Teil;Tisch;Seite A;Seite B',
+      'csv_separator': ';',
   },
   };
 
@@ -309,4 +339,34 @@ class AppLocalizations {
   String planPart(int part) => _value('plan_part').replaceAll('{part}', '$part');
 
   String get planBye => _value('plan_bye');
+
+  String get drawModeQuestion => _value('draw_mode_question');
+
+  String get drawModeCards => _value('draw_mode_cards');
+
+  String get drawModeCardsDetail => _value('draw_mode_cards_detail');
+
+  String get drawModeNames => _value('draw_mode_names');
+
+  String get drawModeNamesDetail => _value('draw_mode_names_detail');
+
+  String get namesLabel => _value('names_label');
+
+  String namesCount(int count) => _value('names_count').replaceAll('{count}', '$count');
+
+  String namesDuplicates(List<String> names) => _value('names_duplicates').replaceAll('{names}', names.join(', '));
+
+  String get namesShuffle => _value('names_shuffle');
+
+  String get namesShuffled => _value('names_shuffled');
+
+  String planLastSubRound(int fewest, int most) => fewest == most
+      ? _value('plan_last_sub_round_equal').replaceAll('{most}', '$most')
+      : _value('plan_last_sub_round_range').replaceAll('{fewest}', '$fewest').replaceAll('{most}', '$most');
+
+  String get planCsv => _value('plan_csv');
+
+  String get csvHeader => _value('csv_header');
+
+  String get csvSeparator => _value('csv_separator');
 }
