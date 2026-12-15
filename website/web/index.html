@@ -37,25 +37,23 @@ function webSaveAs(blob, name) {
 
 <!-- https://html.spec.whatwg.org/multipage/workers.html#module-worker-example -->
 <script type="module">
-  window.createWorker = function createWorker() {
+  // Creates a worker for the wasm module and stores it as window[name] (default "wasm_worker").
+  // A message of the worker calls the window function named after its command, prefixed with
+  // the name if one is given (for example init_ready, pdf_ready or plan_worker_plan_ready).
+  // The dart js interop binds these functions.
+  window.createWorker = function createWorker(name) {
       var worker = new Worker("wasm_worker.js", { type: "module" });
-      // Has to be here because of the dart js interop binding init_ready and pdf_ready
-      worker.onmessage = receiveFromWorker;
-      function receiveFromWorker(e) {
-        switch (e.data.command) {
-          case 'init_ready':
-            init_ready();
-            break;
-          case 'pdf_ready':
-             pdf_ready(e.data.data);
-             break;
-          case 'pdf_error':
-             pdf_error(e.data.data);
-             break;
-          default:
-        };
-      }
-      window.wasm_worker = worker;
+      worker.onmessage = function (e) {
+        var handler = window[(name ? name + "_" : "") + e.data.command];
+        if (typeof handler === "function") {
+          if (e.data.data === undefined) {
+            handler();
+          } else {
+            handler(e.data.data);
+          }
+        }
+      };
+      window[name || "wasm_worker"] = worker;
   }
   </script>
   <!-- Loads the Flutter app, see https://docs.flutter.dev/platform-integration/web/initialization -->

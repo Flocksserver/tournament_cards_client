@@ -37,6 +37,57 @@ export function create_pdf(tournament_type, sheet_type, number_of_players, numbe
     wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
     return v9;
 }
+
+/**
+ * The schedule and its quality as JSON, with the same parameters as `create_pdf`
+ * (without the sheet type):
+ *
+ * ```json
+ * {
+ *   "statistics": {"repeatedEncounters": 0, "unavoidableRepeatedEncounters": 0, "repeatedPartners": 0,
+ *                  "playersWithRepeatedEncounters": 0, "mostRepeatedEncountersOfAPlayer": 0,
+ *                  "fewestByes": 0, "mostByes": 0},
+ *   "rounds": [{"matches": [{"subRound": null, "table": 1, "sideA": ["Kreuz Ass"], "sideB": ["Pik Ass"]}],
+ *               "byes": ["Herz Ass"]}]
+ * }
+ * ```
+ *
+ * Tables, rounds and sub-rounds are counted from 1.
+ * @param {number} tournament_type
+ * @param {number} number_of_players
+ * @param {number} number_of_rounds
+ * @param {number} draw_option
+ * @param {number} number_of_tables
+ * @param {number} distribute_option
+ * @param {string} language_code
+ * @returns {string}
+ */
+export function create_plan(tournament_type, number_of_players, number_of_rounds, draw_option, number_of_tables, distribute_option, language_code) {
+    let deferred9_0;
+    let deferred9_1;
+    try {
+        const val2 = +tournament_type;
+        const val3 = +number_of_players;
+        const val4 = +number_of_rounds;
+        const val5 = +draw_option;
+        const val6 = +number_of_tables;
+        const val7 = +distribute_option;
+        const ptr0 = passStringToWasm0(language_code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.create_plan(val2, val3, val4, val5, val6, val7, ptr0, len0);
+        var ptr8 = ret[0];
+        var len8 = ret[1];
+        if (ret[3]) {
+            ptr8 = 0; len8 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred9_0 = ptr8;
+        deferred9_1 = len8;
+        return getStringFromWasm0(ptr8, len8);
+    } finally {
+        wasm.__wbindgen_free(deferred9_0, deferred9_1, 1);
+    }
+}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
