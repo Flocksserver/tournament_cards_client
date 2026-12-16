@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
@@ -137,17 +136,9 @@ class _PlayersInputState extends State<_PlayersInput> {
             _model.numberOfPlayers = _model.playerNames.length;
           }),
         ),
-        Row(
-          children: [
-            Text(texts.namesCount(_model.playerNames.length), style: TextStyle(fontWeight: FontWeight.bold)),
-            Spacer(),
-            TextButton.icon(
-              onPressed: _model.playerNames.length < 2 ? null : () => setState(_model.shuffleNames),
-              style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor),
-              icon: Icon(Icons.shuffle),
-              label: Text(texts.namesShuffle),
-            ),
-          ],
+        Padding(
+          padding: EdgeInsets.only(top: 8),
+          child: Text(texts.namesCount(_model.playerNames.length), style: TextStyle(fontWeight: FontWeight.bold)),
         ),
         if (duplicates.isNotEmpty)
           Text(texts.namesDuplicates(duplicates), style: TextStyle(color: Colors.orange.shade800)),
