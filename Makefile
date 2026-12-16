@@ -8,3 +8,7 @@ run-website:
 build-website:
 	make build-wasm
 	cd website && flutter build web --dart-define=BUILD_ID=$$(date +%s)
+
+# The widget tests use package:web, so they run in Chrome (CHROME_EXECUTABLE if it is not found).
+test-website:
+	cd website && flutter analyze && flutter test --platform chrome
