@@ -42,7 +42,9 @@ All PDFs are available in German and English. Everything is calculated in the br
 
 ## Build
 
-All important commands can be found in the [Makefile](Makefile)
+All important commands can be found in the [Makefile](Makefile). `make test-website` runs
+`flutter analyze` and the tests of the website in Chrome, the workflow does the same before it
+builds.
 
 ### Deployment
 
