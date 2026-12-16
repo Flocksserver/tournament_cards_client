@@ -166,6 +166,10 @@ class AppLocalizations {
 
   static List<String> languages() => _localizedValues.keys.toList();
 
+  /// All texts by language and key.
+  @visibleForTesting
+  static Map<String, Map<String, String>> get values => _localizedValues;
+
   String get title {
     return _localizedValues[locale.languageCode]!['title']!;
   }

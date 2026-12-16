@@ -1,4 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tournament_cards_website/ui/HomePage.dart';
@@ -33,8 +32,7 @@ class _AppState extends State<App> {
       onGenerateTitle: (BuildContext context) => AppLocalizations.of(context).title,
       localizationsDelegates: const [
         AppLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       locale: _locale,
       supportedLocales: const [
