@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/Injector.dart';
@@ -18,8 +18,9 @@ class PlanPreview extends StatefulWidget {
 
   /// A key for the parameters that change the schedule.
   static Key keyFor(PDFGeneration r) => ValueKey(
-      '${r.type}-${r.numberOfPlayers}-${r.numberOfRounds}-${r.drawOption}-${r.numberOfTables}-${r.distributeOption}-${r.languageCode}'
-      '-${Object.hashAll(r.namesForGenerator)}');
+    '${r.type}-${r.numberOfPlayers}-${r.numberOfRounds}-${r.drawOption}-${r.numberOfTables}-${r.distributeOption}-${r.languageCode}'
+    '-${Object.hashAll(r.namesForGenerator)}',
+  );
 
   @override
   _PlanPreviewState createState() => _PlanPreviewState();
@@ -27,6 +28,13 @@ class PlanPreview extends StatefulWidget {
 
 class _PlanPreviewState extends State<PlanPreview> {
   late Future<TournamentPlan?> _plan;
+
+  /// The plan shown while the next draw is calculated, so the schedule stays open.
+  TournamentPlan? _previous;
+
+  /// How often the names were drawn, the schedule opens after drawing again.
+  int _draws = 1;
+  bool _expanded = false;
 
   @override
   void initState() {
@@ -40,7 +48,10 @@ class _PlanPreviewState extends State<PlanPreview> {
     return FutureBuilder<TournamentPlan?>(
       future: _plan,
       builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
+        final loading = snapshot.connectionState != ConnectionState.done;
+        if (!loading && snapshot.data != null) _previous = snapshot.data;
+        if (loading && _previous != null) return _content(context, _previous!);
+        if (loading) {
           return _box(
             color: Colors.grey.shade100,
             icon: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
@@ -49,26 +60,56 @@ class _PlanPreviewState extends State<PlanPreview> {
         }
         final plan = snapshot.data;
         if (plan == null) {
-          return _box(color: Colors.grey.shade100, icon: Icon(Icons.info_outline, color: Colors.grey), lines: [texts.planFailed]);
+          return _box(
+            color: Colors.grey.shade100,
+            icon: Icon(Icons.info_outline, color: Colors.grey),
+            lines: [texts.planFailed],
+          );
         }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _quality(context, plan.statistics),
-            _schedule(context, plan),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () => _downloadCsv(context, plan),
-                style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor, padding: EdgeInsets.zero),
-                icon: Icon(Icons.table_view),
-                label: Text(texts.planCsv),
-              ),
-            ),
-          ],
-        );
+        return _content(context, plan);
       },
     );
+  }
+
+  Widget _content(BuildContext context, TournamentPlan plan) {
+    final texts = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _quality(context, plan.statistics),
+        _schedule(context, plan),
+        Wrap(
+          spacing: 24,
+          children: [
+            // only with names: the cards are drawn by shuffling them by hand
+            if (widget.request.useNames && widget.request.playerNames.length > 1)
+              TextButton.icon(
+                onPressed: _drawAgain,
+                style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor, padding: EdgeInsets.zero),
+                icon: Icon(Icons.shuffle),
+                label: Text(texts.namesShuffle),
+              ),
+            TextButton.icon(
+              onPressed: () => _downloadCsv(context, plan),
+              style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor, padding: EdgeInsets.zero),
+              icon: Icon(Icons.table_view),
+              label: Text(texts.planCsv),
+            ),
+          ],
+        ),
+        if (_draws > 1) Text(texts.namesDrawn(_draws), style: TextStyle(color: Colors.black54)),
+      ],
+    );
+  }
+
+  /// Shuffles the names again and draws the plan with them, the PDF uses the same order.
+  void _drawAgain() {
+    widget.request.shuffleNames();
+    setState(() {
+      _draws++;
+      _expanded = true;
+      _plan = Injector().wasmService.getPlan(widget.request);
+    });
   }
 
   void _downloadCsv(BuildContext context, TournamentPlan plan) {
@@ -89,7 +130,9 @@ class _PlanPreviewState extends State<PlanPreview> {
       if (s.unavoidableRepeatedEncounters > 0) {
         lines.add(texts.planUnavoidable(s.unavoidableRepeatedEncounters));
       }
-      lines.add(texts.planRepeatedPlayers(s.playersWithRepeatedEncounters, widget.request.numberOfPlayers, s.mostRepeatedEncountersOfAPlayer));
+      lines.add(
+        texts.planRepeatedPlayers(s.playersWithRepeatedEncounters, widget.request.numberOfPlayers, s.mostRepeatedEncountersOfAPlayer),
+      );
     }
     if (widget.request.type == TournamentType.DOUBLE) {
       lines.add(s.repeatedPartners == 0 ? texts.planPartnersNever : texts.planPartnersRepeated(s.repeatedPartners));
@@ -140,6 +183,10 @@ class _PlanPreviewState extends State<PlanPreview> {
     final texts = AppLocalizations.of(context);
     String side(List<String> players) => players.join(' + ');
     return ExpansionTile(
+      // a new tile for every draw, open after drawing again
+      key: ValueKey(_draws),
+      initiallyExpanded: _expanded,
+      onExpansionChanged: (open) => _expanded = open,
       tilePadding: EdgeInsets.zero,
       title: Text(texts.planShow),
       children: [
@@ -173,7 +220,10 @@ class _PlanPreviewState extends State<PlanPreview> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(width: 130, child: Text(texts.planBye, style: TextStyle(color: Colors.black54))),
+                        SizedBox(
+                          width: 130,
+                          child: Text(texts.planBye, style: TextStyle(color: Colors.black54)),
+                        ),
                         Expanded(child: Text(plan.rounds[r].byes.join(', '))),
                       ],
                     ),

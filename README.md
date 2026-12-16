@@ -16,16 +16,21 @@ You can find this website [here](https://ttc-match-generator.flocksserver.de/).
 In five steps you get a PDF for your tournament:
 
 1. **Tournament type:** single or double
-2. **Players:** for doubles with a number of players that is not divisible by 4 you choose
+2. **Players:** the number of players, drawn with playing cards (the default: shuffle the
+   cards and deal them), or a list of names, which is shuffled the same way and printed on the
+   sheets. For doubles with a number of players that is not divisible by 4 you choose
    between a single match / double with 3 players in every round or byes
 3. **Rounds**
 4. **Tables:** if a round needs more matches than tables, it is played in several passes.
-   You choose between filling up the tables (e.g. 4 + 1) or splitting evenly (3 + 2)
+   You choose between filling up the tables (e.g. 4 + 1) or splitting evenly (3 + 2).
+   Everybody plays in the last pass about equally often
 5. **Sheets:**
    * route cards: one card per player with a playing card as identity, every round shows
      table, partner and opponents
    * referee sheets: one sheet per match with fields for five sets, six on an A4 page
 
+Before generating, a preview shows how good the draw is (repeated encounters, partners,
+byes, waiting in the last pass) and the whole schedule, which can be downloaded as CSV.
 All PDFs are available in German and English. Everything is calculated in the browser.
 
 ### Website
@@ -51,7 +56,8 @@ CNAME to `flocksserver.github.io` and is set in the repository settings under Pa
 You need the following dependencies installed:
 * [rust](https://www.rust-lang.org/tools/install)
 * [wasm-pack](https://rustwasm.github.io/wasm-pack/installer/)
-* [flutter](https://flutter.dev/docs/get-started/install)
+* [flutter](https://flutter.dev/docs/get-started/install) 3.50 or newer (the version of the
+  [workflow](.github/workflows/pages.yml))
 
 ## Related Dependencies
 
