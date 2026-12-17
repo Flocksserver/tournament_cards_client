@@ -17,21 +17,6 @@ class WizardStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color cancelColor;
-    switch (Theme.of(context).brightness) {
-      case Brightness.light:
-        cancelColor = Colors.black54;
-        break;
-      case Brightness.dark:
-        cancelColor = Colors.white70;
-        break;
-    }
-
-    final ThemeData themeData = Theme.of(context);
-    final ColorScheme colorScheme = themeData.colorScheme;
-
-    const OutlinedBorder buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(2)));
-    const EdgeInsets buttonPadding = EdgeInsets.symmetric(horizontal: 16.0);
     return Stepper(
       type: StepperType.vertical,
       physics: ScrollPhysics(),
@@ -40,7 +25,7 @@ class WizardStepper extends StatelessWidget {
         return Container(
           margin: EdgeInsets.only(top: 16.0),
           child: ConstrainedBox(
-            constraints: const BoxConstraints.tightFor(height: 48.0),
+            constraints: const BoxConstraints.tightFor(height: 44.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: <Widget>[
@@ -48,29 +33,15 @@ class WizardStepper extends StatelessWidget {
                   margin: EdgeInsetsDirectional.only(start: 8.0),
                   child: currentStep == 0 ? Container() : TextButton(
                     onPressed: () => wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.BACK, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
-                    style: TextButton.styleFrom(
-                      foregroundColor: cancelColor,
-                      padding: buttonPadding,
-                      shape: buttonShape,
-                    ),
+                    style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant),
                     child: Text(AppLocalizations.of(context).buttonBack),
                   ),
                 ),
                 SizedBox(width: 16),
-                TextButton(
+                FilledButton(
                   onPressed: () =>  currentStep == steps.length - 1 ?
                   generatorBLoC.generatePDFSink.add(pdfModel)
                       : wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.NEXT, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
-                  style: ButtonStyle(
-                    foregroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
-                      return states.contains(WidgetState.disabled) ? null : colorScheme.onPrimary;
-                    }),
-                    backgroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
-                      return states.contains(WidgetState.disabled) ? null : colorScheme.primary;
-                    }),
-                    padding: WidgetStateProperty.all<EdgeInsetsGeometry>(buttonPadding),
-                    shape: WidgetStateProperty.all<OutlinedBorder>(buttonShape),
-                  ),
                   child: currentStep == steps.length - 1 ? Text(AppLocalizations.of(context).buttonGen) : Text(AppLocalizations.of(context).buttonNext),
                 ),
               ],
@@ -78,50 +49,6 @@ class WizardStepper extends StatelessWidget {
           ),
         );
       },
-
-          /*(BuildContext context, ControlsDetails details) {
-        return Container(
-          margin: EdgeInsets.only(top: 16.0),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints.tightFor(height: 48.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: <Widget>[
-                Container(
-                  margin: EdgeInsetsDirectional.only(start: 8.0),
-                  child: currentStep == 0 ? Container() : TextButton(
-                    onPressed: () => wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.BACK, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
-                    style: TextButton.styleFrom(
-                      primary: cancelColor,
-                      padding: buttonPadding,
-                      shape: buttonShape,
-                    ),
-                    child: Text(AppLocalizations.of(context).buttonBack),
-                  ),
-                ),
-                SizedBox(width: 16),
-                TextButton(
-                  onPressed: () =>  currentStep == steps.length - 1 ?
-                  generatorBLoC.generatePDFSink.add(pdfModel)
-                      : wizardBLoC.relativeNavigationSink.add(RelativeNavigationRequest(wizardNav: WizardNav.NEXT, numberOfSteps: steps.length - 1, pdfGeneration: pdfModel)),
-                  style: ButtonStyle(
-                    foregroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
-                      return states.contains(WidgetState.disabled) ? null : colorScheme.onPrimary;
-                    }),
-                    backgroundColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
-                      return states.contains(WidgetState.disabled) ? null : colorScheme.primary;
-                    }),
-                    padding: WidgetStateProperty.all<EdgeInsetsGeometry>(buttonPadding),
-                    shape: WidgetStateProperty.all<OutlinedBorder>(buttonShape),
-                  ),
-                  child: currentStep == steps.length - 1 ? Text(AppLocalizations.of(context).buttonGen) : Text(AppLocalizations.of(context).buttonNext),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-      */
       onStepTapped: (step) => wizardBLoC.absoluteNavigationSink.add(AbsoluteNavigationRequest(stepNumber: step, pdfGeneration: pdfModel)),
       steps: steps,
     );

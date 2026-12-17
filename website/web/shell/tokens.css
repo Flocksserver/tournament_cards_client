@@ -1,0 +1,130 @@
+/* Vendored from Flocksserver/tt-hub (site/shell/tokens.css). Edit there, then copy here. */
+/* TT-Hub design tokens: the one source for colours, type, spacing and shape of all tools.
+   Include before any other stylesheet: <link rel="stylesheet" href=".../shell/tokens.css">
+   Components built on these tokens are in ui.css; see docs/design-system.md. */
+
+/* Roboto, self-hosted (Latin subset, Apache 2.0, fonts/LICENSE.txt): no requests to font CDNs. */
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 400; font-display: swap;
+             src: url("fonts/roboto-regular.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 500; font-display: swap;
+             src: url("fonts/roboto-medium.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-style: normal; font-weight: 600 700; font-display: swap;
+             src: url("fonts/roboto-bold.woff2") format("woff2"); }
+
+:root {
+  /* Brand */
+  --tt-brand: #33cc00;
+  --tt-brand-ink: #1f7a00;
+  --tt-brand-soft: #ebf9e5;
+
+  /* Pillars: every tool has one accent; [data-pillar] below sets --accent */
+  --tt-training: #1d4ed8;
+  --tt-training-soft: #e8eefc;
+  --tt-turnier: #1f7a00;
+  --tt-turnier-soft: #ebf9e5;
+  --tt-regeln: #b86a00;
+  --tt-regeln-soft: #fff3e0;
+
+  /* Surfaces and text */
+  --tt-bg: #f5f7f8;
+  --tt-surface: #ffffff;
+  --tt-surface-2: #f0f3f5;
+  --tt-ink: #1a1f24;
+  --tt-muted: #5f6873;
+  --tt-line: #e3e7eb;
+  --tt-line-strong: #79808a;      /* input borders, ≥ 3:1 against the surface */
+  --tt-on-accent: #ffffff;        /* text on accent-coloured buttons */
+  --tt-paper: #ffffff;            /* diagrams and print previews stay white in dark mode */
+
+  /* Status */
+  --tt-danger: #c0233b;
+  --tt-danger-soft: #fdecef;
+  --tt-warn: #9a5b00;
+  --tt-warn-soft: #fff4e0;
+  --tt-success: #1f7a00;
+  --tt-success-soft: #ebf9e5;
+
+  /* Shape and depth */
+  --tt-radius: 12px;
+  --tt-radius-sm: 8px;
+  --tt-radius-pill: 999px;
+  --tt-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 4px 16px rgba(0, 0, 0, .05);
+  --tt-shadow-hover: 0 2px 6px rgba(0, 0, 0, .10), 0 10px 28px rgba(0, 0, 0, .08);
+
+  /* Type */
+  --tt-font: "Roboto", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --tt-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --tt-text-xs: 13px;
+  --tt-text-sm: 14px;
+  --tt-text: 16px;
+  --tt-text-lg: 18px;
+  --tt-h3: 18px;
+  --tt-h2: clamp(22px, 2.6vw, 28px);
+  --tt-h1: clamp(28px, 4vw, 40px);
+  --tt-display: clamp(32px, 5vw, 54px);
+
+  /* Space (4 px grid) and layout */
+  --tt-s1: 4px;
+  --tt-s2: 8px;
+  --tt-s3: 12px;
+  --tt-s4: 16px;
+  --tt-s5: 24px;
+  --tt-s6: 32px;
+  --tt-s7: 48px;
+  --tt-s8: 72px;
+  --tt-max: 1120px;
+  --tt-max-tool: 960px;
+  --tt-header-h: 60px;
+  --tt-control-h: 44px;           /* buttons and inputs: touch target */
+
+  /* Motion */
+  --tt-ease: .15s ease;
+
+  --accent: var(--tt-brand-ink);
+  --accent-soft: var(--tt-brand-soft);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tt-brand-ink: #6ee33f;
+    --tt-brand-soft: #16290f;
+    --tt-training: #8aa8ff;
+    --tt-training-soft: #182240;
+    --tt-turnier: #6ee33f;
+    --tt-turnier-soft: #16290f;
+    --tt-regeln: #ffb24d;
+    --tt-regeln-soft: #33230d;
+
+    --tt-bg: #121518;
+    --tt-surface: #1b1f24;
+    --tt-surface-2: #232830;
+    --tt-ink: #e8ecef;
+    --tt-muted: #9aa4ae;
+    --tt-line: #2c3238;
+    --tt-line-strong: #6b7580;
+    --tt-on-accent: #101418;
+
+    --tt-danger: #ff7a8c;
+    --tt-danger-soft: #3a1820;
+    --tt-warn: #ffb24d;
+    --tt-warn-soft: #33230d;
+    --tt-success: #6ee33f;
+    --tt-success-soft: #16290f;
+
+    --tt-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .3);
+    --tt-shadow-hover: 0 2px 6px rgba(0, 0, 0, .5), 0 10px 28px rgba(0, 0, 0, .4);
+  }
+}
+
+/* The accent of a pillar, for a whole tool (<body data-pillar="training">) or one element. */
+[data-pillar="training"] { --accent: var(--tt-training); --accent-soft: var(--tt-training-soft); }
+[data-pillar="turnier"] { --accent: var(--tt-turnier); --accent-soft: var(--tt-turnier-soft); }
+[data-pillar="regeln"] { --accent: var(--tt-regeln); --accent-soft: var(--tt-regeln-soft); }
+
+/* Bilingual content: <span data-l="de">…</span><span data-l="en">…</span> */
+html:not([lang="en"]) [data-l="en"],
+html[lang="en"] [data-l="de"] {
+  display: none !important;
+}
