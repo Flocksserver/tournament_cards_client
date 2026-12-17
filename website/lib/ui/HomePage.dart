@@ -6,10 +6,12 @@ import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/logic/GeneratorBLoC.dart';
 import 'package:tournament_cards_website/domain/logic/WizardBLoC.dart';
+import 'package:tournament_cards_website/domain/model/AbsoluteNavigationRequest.dart';
 import 'package:tournament_cards_website/domain/model/AppError.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
 import 'package:tournament_cards_website/domain/model/SheetType.dart';
 import 'package:tournament_cards_website/domain/model/StepNavigationResponse.dart';
+import 'package:tournament_cards_website/domain/model/TournamentLink.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
 import 'package:tournament_cards_website/ui/WebsiteAppBar.dart';
 import 'package:tournament_cards_website/ui/herosection/HeroSectionWidget.dart';
@@ -93,6 +95,19 @@ class _HomePageState extends State<HomePage> {
     _generatorBLoC.pdfStream.listen((pdf) {
       _generatorBLoC.startDownloadSink.add(pdf);
     });
+    _applyLink(TournamentLink.parse(Uri.base.queryParameters));
+  }
+
+  /// A deep link fills in the wizard; with players, rounds and tables it opens the last step.
+  void _applyLink(TournamentLink link) {
+    if (link.isEmpty) return;
+    link.applyTo(pdfGeneration);
+    if (link.players != null) _numberOfPlayersController.text = '${link.players}';
+    if (link.rounds != null) _numberOfRoundsController.text = '${link.rounds}';
+    if (link.tables != null) _numberOfTablesController.text = '${link.tables}';
+    if (link.isComplete) {
+      _wizardBLoC.absoluteNavigationSink.add(AbsoluteNavigationRequest(stepNumber: 4, pdfGeneration: pdfGeneration));
+    }
   }
 
   @override

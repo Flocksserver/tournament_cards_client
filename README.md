@@ -33,6 +33,29 @@ Before generating, a preview shows how good the draw is (repeated encounters, pa
 byes, waiting in the last pass) and the whole schedule, which can be downloaded as CSV.
 All PDFs are available in German and English. Everything is calculated in the browser.
 
+### Links with a setup
+
+A link can fill in the wizard, e.g. from [TT-Hub](https://github.com/Flocksserver/tt-hub) or its MCP server:
+
+```
+https://ttc-match-generator.flocksserver.de/?type=doubles&players=22&rounds=6&tables=6
+```
+
+| Parameter | Values |
+|---|---|
+| `type` | `doubles`, `singles` |
+| `players` | 2–200 |
+| `rounds` | 1–50 |
+| `tables` | 1–100 |
+| `uneven` | `all_play`, `doubles_only` |
+| `distribute` | `fill`, `even` |
+| `sheet` | `route_cards`, `referee_sheets` |
+| `lang` | `de`, `en` |
+
+Every parameter is optional; invalid values are ignored.
+With `players`, `rounds` and `tables` the wizard opens at the last step with the preview.
+Names are not supported on purpose, because URLs end up in logs and browser histories.
+
 ### Website
 ![Website](website-screenshot.png)
 ### Route cards
