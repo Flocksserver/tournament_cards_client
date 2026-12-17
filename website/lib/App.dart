@@ -5,6 +5,7 @@ import 'package:tournament_cards_website/ui/HomePage.dart';
 import 'AppConstants.dart';
 import 'AppLocalizations.dart';
 import 'AppLocalizationsDelegate.dart';
+import 'ShellLanguage.dart';
 
 class App extends StatefulWidget {
   @override
@@ -14,7 +15,16 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  late Locale _locale = Locale.fromSubtags(languageCode: 'de');
+  late Locale _locale = Locale.fromSubtags(languageCode: ShellLanguage.current());
+
+  @override
+  void initState() {
+    super.initState();
+    // The language switch lives in the TT-Hub header outside of Flutter.
+    ShellLanguage.listen((code) {
+      if (mounted && code != _locale.languageCode) setLocale(Locale.fromSubtags(languageCode: code));
+    });
+  }
 
   void setLocale(Locale value) {
     setState(() {

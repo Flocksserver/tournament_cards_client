@@ -1,8 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tournament_cards_website/App.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
-import 'package:tournament_cards_website/ui/language/LanguageItem.dart';
-import 'package:tournament_cards_website/ui/language/RadioModel.dart';
 
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double appBarHeight = 70.0;
@@ -36,13 +33,6 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
                 // Your widgets here
               ],
             ),
-            actions: <Widget>[
-              LanguageItem(RadioModel(isSelected: App.of(context)?.getLocale()?.languageCode == "de", buttonText: "de")),
-              Padding(
-                padding: EdgeInsets.fromLTRB(0.0, 0.0,_deviceSize.width > _deviceSize.height ? _deviceSize.width * 0.05 : 30.0, 0.0),
-                child: LanguageItem(RadioModel(isSelected: App.of(context)?.getLocale()?.languageCode == "en", buttonText: "en")),
-              ),
-            ],
           ),
         ],
       ),
