@@ -17,14 +17,13 @@ class ExportStep {
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 32.0),
-              child: Align(
-                alignment: Alignment.center,
-                child: Text(AppLocalizations.of(context).step4Description),
-              ),
+              child: Align(alignment: Alignment.center, child: Text(AppLocalizations.of(context).step4Description)),
             ),
             StatefulBuilder(
-              builder: (context, setState) => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              builder: (context, setState) => Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8.0,
+                runSpacing: 8.0,
                 children: [
                   for (final entry in {
                     SheetType.ROUTE_CARD: AppLocalizations.of(context).routeCard,
