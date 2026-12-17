@@ -16,6 +16,8 @@ class AppLocalizations {
       'welcome_subtitle': 'Generate great sheets for your TT tournament',
       'welcome_content1': 'On this page you will find a generator, with the help of which you can create route cards or referee sheets for single or double tournaments in 5 steps. The focus is on as much variety as possible in opponents and teammates. The project is currently under construction and it is not impossible that you will find a bug or that there are still improvements to the algorithms. Feel free to write me if you have any',
       'feedback': 'feedback',
+      'imprint': 'Imprint',
+      'privacy': 'Privacy',
       'welcome_content2': '.',
       'title_step0': 'Tournament type',
       'step0_description': 'Would you like to play a singles or doubles tournament? Choose an option.',
@@ -92,6 +94,8 @@ class AppLocalizations {
       'welcome_subtitle': 'Generiere dir passende Zettel für dein TT-Turnier',
       'welcome_content1': 'Auf dieser Seite findest du einen Generator, mit dessen Hilfe du dir in 5 Schritten Laufzettel oder Schiedsrichterzettel zu Einzel- oder Doppelturnieren erstellen kannst. Der Fokus liegt dabei auf möglichst großer Abwechslung in den Gegnern und Mitspielern. Das Projekt befindet sich aktuell im Aufbau und es ist nicht ausgeschlossen, dass du einen Fehler findest oder es noch Verbesserungen an den Algorithmen gibt. Schreib mir gerne, falls du',
       'feedback': 'Feedback',
+      'imprint': 'Impressum',
+      'privacy': 'Datenschutz',
       'welcome_content2': 'hast.',
       'title_step0': 'Art des Turniers',
       'step0_description': 'Möchtest du ein Einzel- oder Doppelturnier spielen? Wähle eine Variante.',
@@ -373,6 +377,10 @@ class AppLocalizations {
       : _value('plan_last_sub_round_range').replaceAll('{fewest}', '$fewest').replaceAll('{most}', '$most');
 
   String get planCsv => _value('plan_csv');
+
+  String get imprint => _value('imprint');
+
+  String get privacy => _value('privacy');
 
   String get csvHeader => _value('csv_header');
 

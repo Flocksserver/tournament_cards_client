@@ -187,6 +187,30 @@ class _HomePageState extends State<HomePage> {
                               launchUrl(AppConstants.mailtoURI);
                             },
                         ),
+                        TextSpan(
+                          text: '  ·  ',
+                          style: TextStyle(color: Colors.black),
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).imprint,
+                          style: TextStyle(color: AppConstants.mainColor),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              launchUrl(AppConstants.imprintURI);
+                            },
+                        ),
+                        TextSpan(
+                          text: '  ·  ',
+                          style: TextStyle(color: Colors.black),
+                        ),
+                        TextSpan(
+                          text: AppLocalizations.of(context).privacy,
+                          style: TextStyle(color: AppConstants.mainColor),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              launchUrl(AppConstants.privacyURI);
+                            },
+                        ),
                       ],
                     ),
                   ),

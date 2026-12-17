@@ -26,6 +26,9 @@ class AppConstants {
     query: 'subject=Feedback',
   );
 
+  static Uri imprintURI = Uri.parse('https://flocksserver.de/impressum.html');
+  static Uri privacyURI = Uri.parse('https://flocksserver.de/datenschutz.html');
+
   // Images
   static const String imageDir = "assets/images";
   static const String tournamentImage = "$imageDir/tournament.jpg";
