@@ -11,7 +11,7 @@
     For more details:
     * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
   -->
-  <base href="/">
+  <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -26,8 +26,9 @@
   <title>TT(C) Match Generator</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- TT-Hub header (language switch, links to the other tools). No hub URL yet. -->
-  <meta name="tt-hub" content="">
+  <!-- TT-Hub header (language switch, links to the other tools). The app runs on the hub under /turnier/;
+       there the shell files come from the hub itself (see tt-hub deploy/Caddyfile). -->
+  <meta name="tt-hub" content="/">
   <meta name="theme-color" content="#33cc00">
   <!-- TT-Hub design system: tokens for header and footer, the Flutter theme mirrors them (lib/ui/TTTheme.dart) -->
   <link rel="stylesheet" href="shell/tokens.css">
@@ -37,11 +38,17 @@
     body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--tt-bg); }
     tt-header, tt-footer { flex: none; }
     #app { flex: 1; min-height: 0; position: relative; }
+    /* Shown until Flutter draws its first frame */
+    .app-loading { position: absolute; inset: 0; display: grid; place-items: center; }
+    .app-loading span { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--tt-line); border-top-color: var(--tt-brand);
+      animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { .app-loading span { animation-duration: 3s; } }
   </style>
 </head>
 <body>
   <tt-header active="turnier"></tt-header>
-  <div id="app"></div>
+  <div id="app"><div class="app-loading" role="status" aria-label="Loading"><span></span></div></div>
   <tt-footer compact></tt-footer>
   <!-- Loads the Flutter app into #app, see web/flutter_bootstrap.js and
        https://docs.flutter.dev/platform-integration/web/initialization -->

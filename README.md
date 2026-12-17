@@ -9,7 +9,7 @@ Single page application with a generator that helps you create awesome tournamen
 
 This project is in an early alpha. Feel free to contribute or provide feedback by creating an issue.
 
-You can find this website [here](https://ttc-match-generator.flocksserver.de/).
+You can find this website [here](https://tt.flocksserver.de/turnier/).
 
 ## Features
 
@@ -38,7 +38,7 @@ All PDFs are available in German and English. Everything is calculated in the br
 A link can fill in the wizard, e.g. from [TT-Hub](https://github.com/Flocksserver/tt-hub) or its MCP server:
 
 ```
-https://ttc-match-generator.flocksserver.de/?type=doubles&players=22&rounds=6&tables=6
+https://tt.flocksserver.de/turnier/?type=doubles&players=22&rounds=6&tables=6
 ```
 
 | Parameter | Values |
@@ -71,10 +71,13 @@ builds.
 
 ### Deployment
 
-Every push to `master` builds the website and deploys it to GitHub Pages
-([workflow](.github/workflows/pages.yml)), there is nothing to deploy by hand.
-Pull requests only build it. The custom domain `ttc-match-generator.flocksserver.de` is a
-CNAME to `flocksserver.github.io` and is set in the repository settings under Pages.
+Every push to `master` builds the website for `/turnier/` and copies it to the TT-Hub server
+([workflow](.github/workflows/website.yml)), there is nothing to deploy by hand. It goes live at
+https://tt.flocksserver.de/turnier/, between the hub's header and footer. Pull requests only build it.
+The deploy key (secret `DEPLOY_SSH_KEY`) can only write to that one folder on the server.
+The old address `ttc-match-generator.flocksserver.de` redirects there, query included.
+
+`make build-website` builds for `/`; `make build-website BASE_HREF=/turnier/` builds like the deploy.
 
 ### Prerequisite
 
