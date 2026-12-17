@@ -27,10 +27,13 @@ const HUB = hubMeta ? hubMeta.content.trim() : new URL("../", import.meta.url).h
 
 const BRAND = { de: "TT-Hub", en: "TT-Hub" };
 
+// The tools live on the hub (/training/, /turnier/); pages without a hub link to the live one.
+const SITE = HUB || "https://tt.flocksserver.de/";
+
 const NAV = [
-  { id: "training", href: "https://flocksserver.github.io/tt-exercises-vis/", de: "Training", en: "Training" },
-  { id: "turnier", href: "https://ttc-match-generator.flocksserver.de/", de: "Turnier", en: "Tournament" },
-  { id: "regeln", href: HUB && `${HUB}#regeln`, de: "Regeln", en: "Rules" },
+  { id: "training", href: `${SITE}training/`, de: "Training", en: "Training" },
+  { id: "turnier", href: `${SITE}turnier/`, de: "Turnier", en: "Tournament" },
+  { id: "regeln", href: HUB && `${HUB}#spielbetrieb`, de: "Spielbetrieb", en: "Leagues" },
 ].filter(n => n.href);
 
 const FOOTER = [
@@ -125,7 +128,7 @@ class TTHeader extends HTMLElement {
         .bar { display: flex; align-items: center; gap: 24px; height: var(--tt-header-h, 60px); }
         .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
         nav { display: flex; gap: 4px; margin-left: auto; }
-        .nav-link { padding: 8px 12px; border-radius: 8px; font-size: 15px; color: var(--tt-muted, #5f6873); }
+        .nav-link { padding: 8px 12px; border-radius: 8px; font-size: 15px; color: var(--tt-muted, #5f6873); white-space: nowrap; }
         .nav-link:hover { background: var(--tt-bg, #f5f7f8); color: var(--tt-ink, #1a1f24); }
         .nav-link.active { color: var(--tt-ink, #1a1f24); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
         .nav-link[data-pillar="training"] { --accent: var(--tt-training, #1d4ed8); }
