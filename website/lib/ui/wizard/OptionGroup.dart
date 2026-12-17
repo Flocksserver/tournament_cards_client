@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tournament_cards_website/AppConstants.dart';
 
 class OptionEntry {
   final int value;
@@ -44,7 +43,6 @@ class _OptionGroupState extends State<OptionGroup> {
               Text(widget.question),
               ...widget.options.map((o) => RadioListTile<int>(
                     value: o.value,
-                    activeColor: AppConstants.mainColor,
                     contentPadding: EdgeInsets.zero,
                     title: Text(o.title),
                     subtitle: Text(o.subtitle),
