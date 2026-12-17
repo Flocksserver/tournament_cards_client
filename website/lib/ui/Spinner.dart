@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../AppConstants.dart';
 
 class Spinner{
 
@@ -12,9 +11,7 @@ class Spinner{
           context: context,
           barrierDismissible: false,
           builder: (context) => Center(
-            child: CircularProgressIndicator(
-              backgroundColor: AppConstants.mainColor.shade400,
-            ),
+            child: CircularProgressIndicator(),
           ));
       isSpinning = true;
     }

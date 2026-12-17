@@ -1,8 +1,7 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tournament_cards_website/ui/HomePage.dart';
 
-import 'AppConstants.dart';
+import 'ui/TTTheme.dart';
 import 'AppLocalizations.dart';
 import 'AppLocalizationsDelegate.dart';
 import 'ShellLanguage.dart';
@@ -50,14 +49,10 @@ class _AppState extends State<App> {
         Locale('de', ''),
       ],
       title: 'TT(C) Match Generator',
-      theme: ThemeData(
-        // Material 3 is the default since Flutter 3.16 and ignores primarySwatch,
-        // keep Material 2 so the green theme stays as it was.
-        useMaterial3: false,
-        primarySwatch: AppConstants.mainColor,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-        textTheme: GoogleFonts.robotoTextTheme(Theme.of(context).textTheme)
-      ),
+      // TT-Hub design system, light or dark like the system (as the header around the app)
+      theme: TTTheme.light(),
+      darkTheme: TTTheme.dark(),
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
       showPerformanceOverlay: false,
       home: HomePage(),

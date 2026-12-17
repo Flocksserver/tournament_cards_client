@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:tournament_cards_website/AppConstants.dart';
+import 'package:tournament_cards_website/ui/TTTheme.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/Injector.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
@@ -51,9 +51,10 @@ class _PlanPreviewState extends State<PlanPreview> {
         final loading = snapshot.connectionState != ConnectionState.done;
         if (!loading && snapshot.data != null) _previous = snapshot.data;
         if (loading && _previous != null) return _content(context, _previous!);
+        final c = TTColors.of(context);
         if (loading) {
           return _box(
-            color: Colors.grey.shade100,
+            color: c.surface2,
             icon: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
             lines: [texts.planLoading],
           );
@@ -61,8 +62,8 @@ class _PlanPreviewState extends State<PlanPreview> {
         final plan = snapshot.data;
         if (plan == null) {
           return _box(
-            color: Colors.grey.shade100,
-            icon: Icon(Icons.info_outline, color: Colors.grey),
+            color: c.surface2,
+            icon: Icon(Icons.info_outline, color: c.muted),
             lines: [texts.planFailed],
           );
         }
@@ -85,19 +86,19 @@ class _PlanPreviewState extends State<PlanPreview> {
             if (widget.request.useNames && widget.request.playerNames.length > 1)
               TextButton.icon(
                 onPressed: _drawAgain,
-                style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor, padding: EdgeInsets.zero),
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
                 icon: Icon(Icons.shuffle),
                 label: Text(texts.namesShuffle),
               ),
             TextButton.icon(
               onPressed: () => _downloadCsv(context, plan),
-              style: TextButton.styleFrom(foregroundColor: AppConstants.mainColor, padding: EdgeInsets.zero),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
               icon: Icon(Icons.table_view),
               label: Text(texts.planCsv),
             ),
           ],
         ),
-        if (_draws > 1) Text(texts.namesDrawn(_draws), style: TextStyle(color: Colors.black54)),
+        if (_draws > 1) Text(texts.namesDrawn(_draws), style: TextStyle(color: TTColors.of(context).muted)),
       ],
     );
   }
@@ -145,9 +146,10 @@ class _PlanPreviewState extends State<PlanPreview> {
       lines.add(texts.planLastSubRound(lastSubRound.$1, lastSubRound.$2));
     }
     final good = s.isPerfect || s.repeatedEncounters == s.unavoidableRepeatedEncounters;
+    final c = TTColors.of(context);
     return _box(
-      color: good ? AppConstants.mainColor.shade50 : Colors.orange.shade50,
-      icon: Icon(good ? Icons.check_circle : Icons.info, color: good ? AppConstants.mainColor : Colors.orange),
+      color: good ? c.accentSoft : c.warnSoft,
+      icon: Icon(good ? Icons.check_circle : Icons.info, color: good ? c.accent : c.warn),
       lines: lines,
     );
   }
@@ -156,7 +158,7 @@ class _PlanPreviewState extends State<PlanPreview> {
     return Container(
       margin: EdgeInsets.only(top: 24),
       padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(4)),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(TTTheme.radiusSm)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -207,7 +209,7 @@ class _PlanPreviewState extends State<PlanPreview> {
                           width: 130,
                           child: Text(
                             m.subRound == null ? texts.planTable(m.table) : '${texts.planTable(m.table)}, ${texts.planPart(m.subRound!)}',
-                            style: TextStyle(color: Colors.black54),
+                            style: TextStyle(color: TTColors.of(context).muted),
                           ),
                         ),
                         Expanded(child: Text('${side(m.sideA)}  –  ${side(m.sideB)}')),
@@ -222,7 +224,7 @@ class _PlanPreviewState extends State<PlanPreview> {
                       children: [
                         SizedBox(
                           width: 130,
-                          child: Text(texts.planBye, style: TextStyle(color: Colors.black54)),
+                          child: Text(texts.planBye, style: TextStyle(color: TTColors.of(context).muted)),
                         ),
                         Expanded(child: Text(plan.rounds[r].byes.join(', '))),
                       ],

@@ -28,17 +28,21 @@
 
   <!-- TT-Hub header (language switch, links to the other tools). No hub URL yet. -->
   <meta name="tt-hub" content="">
+  <meta name="theme-color" content="#33cc00">
+  <!-- TT-Hub design system: tokens for header and footer, the Flutter theme mirrors them (lib/ui/TTTheme.dart) -->
+  <link rel="stylesheet" href="shell/tokens.css">
   <script type="module" src="shell/tt-shell.js"></script>
   <style>
     html, body { margin: 0; height: 100%; }
-    body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
-    tt-header { flex: none; }
+    body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--tt-bg); }
+    tt-header, tt-footer { flex: none; }
     #app { flex: 1; min-height: 0; position: relative; }
   </style>
 </head>
 <body>
   <tt-header active="turnier"></tt-header>
   <div id="app"></div>
+  <tt-footer compact></tt-footer>
   <!-- Loads the Flutter app into #app, see web/flutter_bootstrap.js and
        https://docs.flutter.dev/platform-integration/web/initialization -->
   <script src="flutter_bootstrap.js" async></script>

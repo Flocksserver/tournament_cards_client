@@ -1,8 +1,6 @@
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:tournament_cards_website/App.dart';
-import 'package:tournament_cards_website/AppConstants.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/logic/GeneratorBLoC.dart';
 import 'package:tournament_cards_website/domain/logic/WizardBLoC.dart';
@@ -13,7 +11,7 @@ import 'package:tournament_cards_website/domain/model/SheetType.dart';
 import 'package:tournament_cards_website/domain/model/StepNavigationResponse.dart';
 import 'package:tournament_cards_website/domain/model/TournamentLink.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
-import 'package:tournament_cards_website/ui/WebsiteAppBar.dart';
+import 'package:tournament_cards_website/ui/TTTheme.dart';
 import 'package:tournament_cards_website/ui/herosection/HeroSectionWidget.dart';
 import 'package:tournament_cards_website/ui/wizard/WizardStepper.dart';
 import 'package:tournament_cards_website/ui/wizard/export/ExportStep.dart';
@@ -21,7 +19,6 @@ import 'package:tournament_cards_website/ui/wizard/players/PlayersStep.dart';
 import 'package:tournament_cards_website/ui/wizard/rounds/RoundsStep.dart';
 import 'package:tournament_cards_website/ui/wizard/singledouble/SingleDoubleStep.dart';
 import 'package:tournament_cards_website/ui/wizard/tables/TablesStep.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'Spinner.dart';
 
@@ -35,7 +32,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   late GeneratorBLoC _generatorBLoC;
   late WizardBLoC _wizardBLoC;
-  late Size _deviceSize;
 
   PDFGeneration pdfGeneration = PDFGeneration(
     type: TournamentType.DOUBLE,
@@ -112,123 +108,56 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    _deviceSize = MediaQuery.of(context).size;
-
+    final narrow = MediaQuery.sizeOf(context).width < 560;
     return Scaffold(
-      appBar: WebsiteAppBar(_deviceSize),
-      backgroundColor: Colors.white,
-      body: Container(
+      body: SingleChildScrollView(
         child: Column(
           children: [
-            Expanded(
-                child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Container(
-                    child: HeroSectionWidget(_deviceSize),
-                  ),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 800, minWidth: 300),
-                    child: StreamBuilder<StepNavigationResponse>(
-                        stream: _wizardBLoC.wizardStream,
-                        builder: (context, snapshot) {
-                          if (snapshot.hasData) {
-                            pdfGeneration = snapshot.data!.pdfGeneration;
-                          }
-                          if (_numberOfPlayersController.text == '') {
-                            _numberOfPlayersController.text = '40';
-                          }
-                          pdfGeneration.numberOfPlayers = pdfGeneration.useNames
-                              ? pdfGeneration.playerNames.length
-                              : int.parse(_numberOfPlayersController.text);
+            HeroSectionWidget(),
+            Padding(
+              padding: EdgeInsets.fromLTRB(narrow ? 12 : 20, 0, narrow ? 12 : 20, 48),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: TTTheme.maxTool),
+                child: Container(
+                  decoration: TTTheme.card(context),
+                  padding: EdgeInsets.symmetric(vertical: narrow ? 4 : 12),
+                  child: StreamBuilder<StepNavigationResponse>(
+                    stream: _wizardBLoC.wizardStream,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasData) {
+                        pdfGeneration = snapshot.data!.pdfGeneration;
+                      }
+                      if (_numberOfPlayersController.text == '') {
+                        _numberOfPlayersController.text = '40';
+                      }
+                      pdfGeneration.numberOfPlayers = pdfGeneration.useNames
+                          ? pdfGeneration.playerNames.length
+                          : int.parse(_numberOfPlayersController.text);
 
-                          if (_numberOfRoundsController.text == '') {
-                            _numberOfRoundsController.text = '12';
-                          }
-                          pdfGeneration.numberOfRounds = int.parse(_numberOfRoundsController.text);
+                      if (_numberOfRoundsController.text == '') {
+                        _numberOfRoundsController.text = '12';
+                      }
+                      pdfGeneration.numberOfRounds = int.parse(_numberOfRoundsController.text);
 
-                          if (_numberOfTablesController.text == '') {
-                            _numberOfTablesController.text = '10';
-                          }
-                          pdfGeneration.numberOfTables = int.parse(_numberOfTablesController.text);
-                          pdfGeneration.languageCode = App.of(context)!.getLocale()!.languageCode;
-                          return WizardStepper(
-                            currentStep: snapshot.hasData ? snapshot.data!.currentStep : 0,
-                            steps: [
-                              SingleDoubleStep().build(context, 0, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration),
-                              PlayersStep().build(context, 1, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfPlayersController),
-                              RoundsStep().build(context, 2, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfRoundsController),
-                              TablesStep().build(context, 3, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfTablesController),
-                              ExportStep().build(context, 4, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration),
-                            ],
-                            wizardBLoC: _wizardBLoC,
-                            generatorBLoC: _generatorBLoC,
-                            pdfModel: pdfGeneration,
-                          );
-                        }),
-                  ),
-                ],
-              ),
-            )),
-            SizedBox(
-              width: double.infinity,
-              // height: double.infinity,
-              child: Container(
-                color: AppConstants.greyColor,
-                height: 75,
-                child: Center(
-                  child: RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Made with ',
-                          style: TextStyle(color: Colors.black),
-                        ),
-                        // an icon instead of the ♥️ emoji, newer Flutter versions draw the
-                        // emoji in the text color
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.middle,
-                          child: Icon(Icons.favorite, color: Colors.red, size: 16),
-                        ),
-                        TextSpan(
-                          text: ' by ',
-                          style: TextStyle(color: Colors.black),
-                        ),
-                        TextSpan(
-                          text: 'Marcel Kaufmann',
-                          style: TextStyle(color: AppConstants.mainColor),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              launchUrl(AppConstants.mailtoURI);
-                            },
-                        ),
-                        TextSpan(
-                          text: '  ·  ',
-                          style: TextStyle(color: Colors.black),
-                        ),
-                        TextSpan(
-                          text: AppLocalizations.of(context).imprint,
-                          style: TextStyle(color: AppConstants.mainColor),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              launchUrl(AppConstants.imprintURI);
-                            },
-                        ),
-                        TextSpan(
-                          text: '  ·  ',
-                          style: TextStyle(color: Colors.black),
-                        ),
-                        TextSpan(
-                          text: AppLocalizations.of(context).privacy,
-                          style: TextStyle(color: AppConstants.mainColor),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              launchUrl(AppConstants.privacyURI);
-                            },
-                        ),
-                      ],
-                    ),
-                  ),
+                      if (_numberOfTablesController.text == '') {
+                        _numberOfTablesController.text = '10';
+                      }
+                      pdfGeneration.numberOfTables = int.parse(_numberOfTablesController.text);
+                      pdfGeneration.languageCode = App.of(context)!.getLocale()!.languageCode;
+                      return WizardStepper(
+                        currentStep: snapshot.hasData ? snapshot.data!.currentStep : 0,
+                        steps: [
+                          SingleDoubleStep().build(context, 0, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration),
+                          PlayersStep().build(context, 1, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfPlayersController),
+                          RoundsStep().build(context, 2, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfRoundsController),
+                          TablesStep().build(context, 3, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration, _numberOfTablesController),
+                          ExportStep().build(context, 4, snapshot.hasData ? snapshot.data!.currentStep : 0, pdfGeneration),
+                        ],
+                        wizardBLoC: _wizardBLoC,
+                        generatorBLoC: _generatorBLoC,
+                        pdfModel: pdfGeneration,
+                      );
+                    }),
                 ),
               ),
             ),
