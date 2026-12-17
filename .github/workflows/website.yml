@@ -1,0 +1,81 @@
+name: Website
+
+# Tests every change; master goes live on TT-Hub at https://tt.flocksserver.de/turnier/.
+# The deploy key can only write to the turnier folder on the server (rrsync).
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only one deployment at a time, a running deployment is not cancelled.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: wasm
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack@0.13.1
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Analyze and test website
+        run: make test-website
+
+      - name: Build website
+        run: make build-website BASE_HREF=/turnier/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: website/build/web
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: tt-hub
+      url: https://tt.flocksserver.de/turnier/
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: website
+          path: web
+      - name: Copy the build to the server
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rlz --delete --checksum -e "ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes" web/ marcel@5.222.132.137:
+      - name: Check
+        run: |
+          for i in $(seq 1 10); do curl -fsS https://tt.flocksserver.de/turnier/ | grep -q 'base href="/turnier/"' && exit 0; sleep 3; done; exit 1

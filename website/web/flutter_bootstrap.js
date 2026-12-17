@@ -8,10 +8,10 @@ const shellReady = Promise.race([
   new Promise((resolve) => setTimeout(resolve, 2000)),
 ]);
 
+// No service worker: the server answers with no-cache, so a deploy is live at the next visit.
+window.addEventListener('flutter-first-frame', () => document.querySelector('.app-loading')?.remove(), { once: true });
+
 _flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: {{flutter_service_worker_version}},
-  },
   onEntrypointLoaded: async (engineInitializer) => {
     await shellReady;
     const appRunner = await engineInitializer.initializeEngine({

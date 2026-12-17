@@ -128,3 +128,13 @@ html:not([lang="en"]) [data-l="en"],
 html[lang="en"] [data-l="de"] {
   display: none !important;
 }
+
+/* Moving between the hub and the tools (same origin): header and the compact footer stay put,
+   only the content in between changes. Browsers without cross-document view transitions
+   simply load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+tt-header { view-transition-name: tt-header; }
+tt-footer[compact] { view-transition-name: tt-footer; }
+::view-transition-group(root) { animation-duration: .25s; }
