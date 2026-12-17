@@ -14,14 +14,13 @@ class SingleDoubleStep {
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 32.0),
-              child: Align(
-                alignment: Alignment.center,
-                child: Text(AppLocalizations.of(context).step0Description),
-              ),
+              child: Align(alignment: Alignment.center, child: Text(AppLocalizations.of(context).step0Description)),
             ),
             StatefulBuilder(
-              builder: (context, setState) => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              builder: (context, setState) => Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8.0,
+                runSpacing: 8.0,
                 children: [
                   for (final entry in {
                     TournamentType.SINGLE: AppLocalizations.of(context).single,
