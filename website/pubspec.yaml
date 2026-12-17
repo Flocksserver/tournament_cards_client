@@ -16,7 +16,6 @@ dependencies:
   url_launcher: ^6.3.3
   rxdart: ^0.28.0
   fluttertoast: ^10.0.3
-  google_fonts: ^9.0.0
   material_ui: ^1.14.0
   web: ^1.1.2
 
@@ -26,5 +25,12 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/images/
+  # Roboto of the TT-Hub design system, bundled: no font requests to Google
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700

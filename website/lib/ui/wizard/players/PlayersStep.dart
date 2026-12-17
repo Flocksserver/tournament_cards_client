@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:tournament_cards_website/AppLocalizations.dart';
 import 'package:tournament_cards_website/domain/model/PDFGeneration.dart';
 import 'package:tournament_cards_website/domain/model/TournamentType.dart';
+import 'package:tournament_cards_website/ui/TTTheme.dart';
 import 'package:tournament_cards_website/ui/wizard/OptionGroup.dart';
 
 class PlayersStep {
@@ -141,7 +142,7 @@ class _PlayersInputState extends State<_PlayersInput> {
           child: Text(texts.namesCount(_model.playerNames.length), style: TextStyle(fontWeight: FontWeight.bold)),
         ),
         if (duplicates.isNotEmpty)
-          Text(texts.namesDuplicates(duplicates), style: TextStyle(color: Colors.orange.shade800)),
+          Text(texts.namesDuplicates(duplicates), style: TextStyle(color: TTColors.of(context).warn)),
       ],
     );
   }

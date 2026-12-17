@@ -6,7 +6,10 @@
 //   <script type="module" src="…/shell/tt-shell.js"></script>
 //   <tt-header active="training|turnier|regeln"></tt-header>
 //   ...
-//   <tt-footer></tt-footer>
+//   <tt-footer></tt-footer>          (compact: one slim line, for apps with a fixed footer)
+//
+// Styles: shell/tokens.css (and shell/ui.css for tool pages) before this script, see
+// docs/design-system.md.
 //
 // Hub URL: taken from <meta name="tt-hub">, otherwise the folder above this
 // script. An empty meta content means "no hub yet": the brand is not linked
@@ -36,6 +39,8 @@ const FOOTER = [
   { href: "https://github.com/Flocksserver", de: "GitHub", en: "GitHub" },
   { href: "mailto:flocksserver@gmail.com?subject=Feedback%20TT-Hub", de: "Feedback", en: "Feedback" },
 ];
+
+const SUPPORT = "https://www.buymeacoffee.com/flocksservK";
 
 const STORAGE_KEY = "tt-lang";
 
@@ -119,7 +124,6 @@ class TTHeader extends HTMLElement {
                  border-bottom: 1px solid var(--tt-line, #e3e7eb); }
         .bar { display: flex; align-items: center; gap: 24px; height: var(--tt-header-h, 60px); }
         .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
-        .brand small { font-weight: 500; color: var(--tt-muted, #5f6873); font-size: 13px; }
         nav { display: flex; gap: 4px; margin-left: auto; }
         .nav-link { padding: 8px 12px; border-radius: 8px; font-size: 15px; color: var(--tt-muted, #5f6873); }
         .nav-link:hover { background: var(--tt-bg, #f5f7f8); color: var(--tt-ink, #1a1f24); }
@@ -133,7 +137,6 @@ class TTHeader extends HTMLElement {
         .lang button[aria-pressed="true"] { background: var(--tt-brand-soft, #ebf9e5); color: var(--tt-brand-ink, #1f7a00); font-weight: 600; }
         @media (max-width: 640px) {
           .bar { gap: 10px; }
-          .brand small { display: none; }
           .nav-link { padding: 8px 7px; font-size: 14px; }
         }
         @media (max-width: 420px) {
@@ -142,8 +145,7 @@ class TTHeader extends HTMLElement {
       </style>
       <header>
         <div class="wrap bar">
-          ${HUB ? `<a class="brand" href="${HUB}">` : '<span class="brand">'}${LOGO}<span>${BRAND[lang]}</span>
-            <small>${lang === "de" ? "von flocksserver" : "by flocksserver"}</small>${HUB ? "</a>" : "</span>"}
+          ${HUB ? `<a class="brand" href="${HUB}">` : '<span class="brand">'}${LOGO}<span>${BRAND[lang]}</span>${HUB ? "</a>" : "</span>"}
           <nav aria-label="${lang === "de" ? "Bereiche" : "Sections"}">${links}</nav>
           <div class="lang" role="group" aria-label="${lang === "de" ? "Sprache" : "Language"}">
             <button type="button" data-lang="de" aria-pressed="${lang === "de"}">DE</button>
@@ -156,7 +158,17 @@ class TTHeader extends HTMLElement {
   }
 }
 
+const COFFEE = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/>
+  <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>`;
+
 class TTFooter extends HTMLElement {
+  static observedAttributes = ["compact"];
+
+  attributeChangedCallback() {
+    if (this.shadowRoot) this.render();
+  }
+
   connectedCallback() {
     if (!this.shadowRoot) this.attachShadow({ mode: "open" });
     this.render();
@@ -181,13 +193,20 @@ class TTFooter extends HTMLElement {
                  color: var(--tt-muted, #5f6873); font-size: 14px; }
         .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 22px 20px; }
         .claim { margin-right: auto; }
-        nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-        a:hover { color: var(--tt-ink, #1a1f24); text-decoration: underline; }
+        nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+        nav a:hover { color: var(--tt-ink, #1a1f24); text-decoration: underline; }
+        .coffee { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+                  border: 1px solid var(--tt-line, #e3e7eb); color: var(--tt-ink, #1a1f24); font-weight: 500; }
+        .coffee:hover { border-color: #e0b800; background: #fff6c2; color: #1a1f24; text-decoration: none; }
+        :host([compact]) .row { padding: 8px 20px; gap: 6px 18px; font-size: 13px; }
+        :host([compact]) .coffee { padding: 2px 10px; }
+        @media (max-width: 560px) { :host([compact]) .claim { display: none; } :host([compact]) nav { margin-left: auto; } }
       </style>
       <footer>
         <div class="wrap row">
-          <span class="claim">© ${new Date().getFullYear()} Marcel Kaufmann · ${claim}</span>
-          <nav aria-label="${lang === "de" ? "Rechtliches" : "Legal"}">${links}</nav>
+          <span class="claim">© ${new Date().getFullYear()} Marcel Kaufmann${this.hasAttribute("compact") ? "" : ` · ${claim}`}</span>
+          <nav aria-label="${lang === "de" ? "Rechtliches" : "Legal"}">${links}
+            <a class="coffee" href="${SUPPORT}" rel="noopener">${COFFEE}<span>Buy me a coffee</span></a></nav>
         </div>
       </footer>`;
   }
